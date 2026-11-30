@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public Firebase web identifiers in src/lib/firebase.ts. App Check, not secrecy, protects the project."
+regexes = [
+  '''AIzaSyAUFF0EIKaG2plggjI6gY7Hq6EWtjglwfI''',
+  '''6LcIkjouAAAAANFd-2PM_unGaXuDpH4Ih4Qc_h20''',
+]
