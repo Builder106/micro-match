@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { page } from '$app/state';
   import Seo from '#lib/components/Seo.svelte';
   import AccountTabs from '#lib/components/AccountTabs.svelte';
@@ -6,6 +7,7 @@
   import { callApi } from '#lib/api.js';
   import { go } from '#lib/go.js';
   import { TASK_MINUTES, LIMITS, parseTags } from '#lib/taskForm.js';
+  import { DRAFT_KEY, type TaskDraft } from '#lib/taskShaper.js';
   import type { Locale } from '#lib/locale.js';
   import * as m from '#lib/paraglide/messages.js';
   import type { PageData } from './$types';
@@ -34,6 +36,27 @@
     ['Chinese', m.lang_zh],
     ['Arabic', m.lang_ar]
   ] as const;
+
+  function fill(draft: TaskDraft) {
+    title = draft.title;
+    shortDescription = draft.shortDescription;
+    description = draft.description;
+    minutes = draft.estimatedMinutes;
+    tags = draft.tags.join(', ');
+  }
+
+  // A draft made on the public /shape page arrives through sessionStorage.
+  onMount(() => {
+    try {
+      const saved = sessionStorage.getItem(DRAFT_KEY);
+      if (saved) {
+        sessionStorage.removeItem(DRAFT_KEY);
+        fill(JSON.parse(saved));
+      }
+    } catch {
+      // No stored draft, or storage is blocked.
+    }
+  });
 
   async function post(e: SubmitEvent) {
     e.preventDefault();
