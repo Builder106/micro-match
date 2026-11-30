@@ -39,6 +39,9 @@ describe('parseDraft', () => {
     expect(() => parseDraft('null')).toThrow();
     expect(() => parseDraft(JSON.stringify({ ...good, title: '  ' }))).toThrow();
   });
+  it('treats a non-text brief as empty', () => {
+    expect(parseDraft(JSON.stringify({ ...good, description: 42 })).description).toBe('');
+  });
   it('tolerates a missing tags field', () => {
     expect(parseDraft(JSON.stringify({ ...good, tags: undefined })).tags).toEqual([]);
   });
