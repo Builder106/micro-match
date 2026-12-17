@@ -224,7 +224,7 @@ const SERVER: [string, (s: Sdk) => unknown, (s: Sdk) => unknown][] = [
   [
     'account.createSession',
     (s) => s.account.createSession('u1', 'secret'),
-    (s) => s.account.createSession({ userId: 'u1', secret: 'secret' }),
+    (s) => s.account.createSession({ tokenId: 'u1', secret: 'secret' }),
   ],
 ];
 

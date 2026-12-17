@@ -36,7 +36,7 @@ export const GET: RequestHandler = async (event) => {
 
   const userAccount = new Account(userClient);
   try {
-    await userAccount.createSession({ userId, secret });
+    await userAccount.createSession({ tokenId: userId, secret });
   } catch (err) {
     if (NODE_ENV !== 'production') console.error('OAuth token exchange failed:', err);
     throw redirect(303, '/login?error=oauth_invalid');
