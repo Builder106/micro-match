@@ -75,7 +75,7 @@ ported the social cut and trailer to HyperFrames and extracted a shared `tools/d
 
 ## 2026-07-18: built the real 90-degree clock-arc trailer (after rejecting palette swap) #pivot #milestone
 
-deleted my first trailer cut after the user called it out verbatim: *"I did say take inspiration. I'll concede on that. I did not, however, want a palette swap of the STAIJA video."* moved the product-walkthrough cut to `ui-demo/` and built `trailer/` from MicroMatch's own 15-minute name (a 90-degree coral arc ticking through the loop, 53s, zero fake usage numbers).
+deleted my first trailer cut after the user called it out verbatim: _"I did say take inspiration. I'll concede on that. I did not, however, want a palette swap of the STAIJA video."_ moved the product-walkthrough cut to `ui-demo/` and built `trailer/` from MicroMatch's own 15-minute name (a 90-degree coral arc ticking through the loop, 53s, zero fake usage numbers).
 
 ## 2026-07-17: fixed the 1.3x cursor offset and teleporting demo clicks #incident
 
@@ -84,6 +84,7 @@ trailer review showed the demo cursor jumping instantly and clicking off-target:
 ## 2026-07-16: caught hydration login race, stale seeded tasks, and TS 7 CI break #incident
 
 three sneaky bugs surfaced during the trailer shoot:
+
 1. running Playwright at zero `slowMo` let clicks hit `/login` before Svelte hydrated, submitting a native GET with the password right in the URL! fixed by waiting for `<dotlottie-player>` mount.
 2. `/tasks` looked empty on prod because demo tasks seeded in May had crossed `filterTasksForFeed()`'s 30-day inactivity cutoff while `seed.ts` skipped rows that already existed by title.
 3. "bump dependencies to latest" pulled TypeScript 7.0.2, crashing `svelte-check` and `typescript-eslint` until pinned back to `^5.9.3`.
