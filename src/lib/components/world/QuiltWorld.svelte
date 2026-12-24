@@ -113,7 +113,7 @@
   });
 </script>
 
-<div class="quilt-view" class:has-panel={hasPanel} bind:this={view}>
+<div class={['quilt-view', { 'has-panel': hasPanel }]} bind:this={view}>
   <div
     class="quilt-world"
     bind:this={world}
@@ -127,7 +127,7 @@
       <span class="cornerstone" style:--x={c.x} style:--y={c.y} aria-hidden="true"></span>
     {/each}
     {#each quilting as s (`${s.dir}${s.x}-${s.y}`)}
-      <span class="seam seam--{s.dir}" class:is-rev={s.reverse} style:--x={s.x} style:--y={s.y} style:--d={s.dist} aria-hidden="true"></span>
+      <span class={[`seam seam--${s.dir}`, { 'is-rev': s.reverse }]} style:--x={s.x} style:--y={s.y} style:--d={s.dist} aria-hidden="true"></span>
     {/each}
 
     <TitleBlock {isHome} />
@@ -165,8 +165,7 @@
     />
 
     {#each samplers as def (def.id)}
-      {@const c = copy[def.id]!}
-      <SamplerBlock {def} title={c.title()} line={c.line()} icon={c.icon} open={openId === def.id} />
+      <SamplerBlock {def} title={copy[def.id]!.title()} line={copy[def.id]!.line()} icon={copy[def.id]!.icon} open={openId === def.id} />
     {/each}
 
     <LabelBlock open={openId === 'label'} />
@@ -176,8 +175,7 @@
     <button type="button" class="minimap__hit" tabindex="-1" aria-label={m.minimap_jump()} onclick={jump}>
       {#each BLOCKS as b (b.id)}
         <span
-          class="minimap__block"
-          class:is-open={openId === b.id}
+          class={['minimap__block', { 'is-open': openId === b.id }]}
           style:--c={b.col}
           style:--r={b.row}
           style:--w={b.w}

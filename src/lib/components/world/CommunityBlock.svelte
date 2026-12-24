@@ -11,8 +11,7 @@
 </script>
 
 <div
-  class="block block--community"
-  class:is-open={open}
+  class={['block block--community', { 'is-open': open }]}
   data-block="community"
   style:--c={def.col + 1}
   style:--r={def.row + 1}

@@ -21,9 +21,7 @@
 </script>
 
 <div
-  class="block block--sampler"
-  class:is-open={open}
-  class:is-wide={def.w > 1}
+  class={['block block--sampler', { 'is-open': open, 'is-wide': def.w > 1 }]}
   data-block={def.id}
   style:--c={def.col + 1}
   style:--r={def.row + 1}

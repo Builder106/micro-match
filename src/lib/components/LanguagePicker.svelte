@@ -23,7 +23,7 @@
   {#each locales as l (l)}
     <li>
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the same page under another locale prefix -->
-      <a href={localizedHref(page.url.pathname, l, page.url.search)} hreflang={l} lang={l} aria-current={l === current ? 'true' : undefined} data-sveltekit-reload class:link={list}>{NAMES[l]}</a>
+      <a href={localizedHref(page.url.pathname, l, page.url.search)} hreflang={l} lang={l} aria-current={l === current ? 'true' : undefined} data-sveltekit-reload class={{ link: list }}>{NAMES[l]}</a>
     </li>
   {/each}
 {/snippet}

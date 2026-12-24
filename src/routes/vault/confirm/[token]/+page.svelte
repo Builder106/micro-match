@@ -28,10 +28,10 @@
       {#if facts}<p class="muted num">{facts}</p>{/if}
     </figure>
     <div class="ctas">
-      <form method="post" action="?/confirm" use:enhance>
+      <form method="post" action="?/confirm" {@attach (el) => enhance(el).destroy}>
         <button class="patch-btn" type="submit">{m.vault_confirm_yes()}</button>
       </form>
-      <form method="post" action="?/decline" use:enhance>
+      <form method="post" action="?/decline" {@attach (el) => enhance(el).destroy}>
         <button class="patch-btn patch-btn--plain" type="submit">{m.vault_confirm_no()}</button>
       </form>
     </div>

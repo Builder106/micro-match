@@ -167,7 +167,7 @@
   />
 {/snippet}
 
-<figure class="quilt {className}" class:quilt--intro={intro} class:quilt--fit={fit} bind:this={root} style:--delay="{delay}ms" style:aspect-ratio="{box.w} / {box.h}">
+<figure class={['quilt', className, { 'quilt--intro': intro, 'quilt--fit': fit }]} bind:this={root} style:--delay="{delay}ms" style:aspect-ratio="{box.w} / {box.h}">
   <svg
     viewBox="{box.x} {box.y} {box.w} {box.h}"
     role={interactive ? 'group' : 'img'}
@@ -202,8 +202,7 @@
       {#each pieces as p, i (p.piece.index)}
         {#if interactive}
           <g
-            class="quilt__patch"
-            class:is-active={active === i}
+            class={['quilt__patch', { 'is-active': active === i }]}
             style:--i={i}
             role="button"
             tabindex="0"

@@ -126,7 +126,7 @@
     <dl>
       <div><dt>{m.task_takes()}</dt><dd class="num big">{minutesLabel(task.estimatedMinutes)}</dd></div>
       <div><dt>{m.task_posted_by()}</dt><dd>{data.orgName ?? m.task_a_nonprofit()}{#if task.isVerified}<span class="verified">{m.task_verified_suffix()}</span>{/if}</dd></div>
-      {#if deadline}<div><dt>{m.task_deadline()}</dt><dd class:late={deadline.tone === 'late'}>{deadline.text}</dd></div>{/if}
+      {#if deadline}<div><dt>{m.task_deadline()}</dt><dd class={{ late: deadline.tone === 'late' }}>{deadline.text}</dd></div>{/if}
       {#if task.maxVolunteers}<div><dt>{m.task_volunteers()}</dt><dd>{m.task_up_to({ count: task.maxVolunteers })}</dd></div>{/if}
       {#if task.language}<div><dt>{m.field_written_in()}</dt><dd>{task.language}</dd></div>{/if}
       {#if task.tags.length}

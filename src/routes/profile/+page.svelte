@@ -149,12 +149,12 @@
 
     <fieldset class="roles">
       <legend class="label">{m.profile_role_legend()}</legend>
-      <label class="role" class:is-on={role === 'volunteer'}>
+      <label class={['role', { 'is-on': role === 'volunteer' }]}>
         <input type="radio" name="role" value="volunteer" bind:group={role} />
         <PatchPreview color="#F2B84B" icon="heart" size="2.6rem" />
         <span>{m.profile_role_volunteer()}</span>
       </label>
-      <label class="role" class:is-on={role === 'ngo'}>
+      <label class={['role', { 'is-on': role === 'ngo' }]}>
         <input type="radio" name="role" value="ngo" bind:group={role} />
         <PatchPreview color="#5E7D4F" icon="house" size="2.6rem" />
         <span>{m.profile_role_ngo()}</span>

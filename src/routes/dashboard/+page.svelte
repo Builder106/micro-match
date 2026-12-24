@@ -146,8 +146,7 @@
         {#if reviews.length}
           <ul class="reviews">
             {#each reviews as c (c.id)}
-              {@const r = result[c.id]}
-              <li class="review" class:is-done={r && r.kind !== 'error'} class:is-sewn={r?.kind === 'approved'}>
+              <li class={['review', { 'is-done': result[c.id] && result[c.id]!.kind !== 'error', 'is-sewn': result[c.id]?.kind === 'approved' }]}>
                 <div class="review__head">
                   <h3>{c.task?.title ?? m.dash_a_task()}</h3>
                   <span class="small muted">{m.dash_review_meta({ length: minutesLabel(c.task?.estimatedMinutes), time: relativeTime(c.createdAt) })}</span>
@@ -157,10 +156,10 @@
                   <p><a class="link" href={c.proofUrl} target="_blank" rel="noopener noreferrer">{m.dash_open_work()}</a> <span class="small muted proof">{c.proofUrl}</span></p>
                 {/if}
                 {#if c.notes}<blockquote>{c.notes}</blockquote>{/if}
-                {#if r}
-                  <p class="notice" class:notice--ok={r.kind === 'approved'} class:notice--error={r.kind === 'error'} role="status">{r.text}</p>
+                {#if result[c.id]}
+                  <p class={['notice', { 'notice--ok': result[c.id]!.kind === 'approved', 'notice--error': result[c.id]!.kind === 'error' }]} role="status">{result[c.id]!.text}</p>
                 {/if}
-                {#if !r || r.kind === 'error'}
+                {#if !result[c.id] || result[c.id]!.kind === 'error'}
                   <div class="ctas">
                     <button type="button" class="patch-btn patch-btn--small" disabled={busy === c.id} onclick={() => review(c, 'approve')}>{m.dash_approve()}</button>
                     <button type="button" class="patch-btn patch-btn--plain patch-btn--small" disabled={busy === c.id} onclick={() => review(c, 'reject')}>{m.action_reject()}</button>

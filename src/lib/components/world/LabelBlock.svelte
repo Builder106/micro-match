@@ -13,8 +13,7 @@
 </script>
 
 <div
-  class="block block--label"
-  class:is-open={open}
+  class={['block block--label', { 'is-open': open }]}
   data-block="label"
   style:--c={def.col + 1}
   style:--r={def.row + 1}

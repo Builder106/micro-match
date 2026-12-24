@@ -12,8 +12,7 @@
 </script>
 
 <svg
-  class="patch"
-  class:patch--pinned={pinned}
+  class={['patch', { 'patch--pinned': pinned }]}
   viewBox="0 0 100 100"
   style:width={size}
   style:height={size}

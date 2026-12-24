@@ -113,7 +113,7 @@
       <legend class="label">{m.org_minutes()}</legend>
       <div class="seg">
         {#each TASK_MINUTES as n (n)}
-          <label class:is-on={minutes === n}><input type="radio" name="minutes" value={n} bind:group={minutes} />{m.minutes_short({ count: n })}</label>
+          <label class={{ 'is-on': minutes === n }}><input type="radio" name="minutes" value={n} bind:group={minutes} />{m.minutes_short({ count: n })}</label>
         {/each}
       </div>
     </fieldset>

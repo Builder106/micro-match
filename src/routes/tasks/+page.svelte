@@ -51,9 +51,9 @@
       <fieldset class="rail__group">
         <legend>{m.tasks_time_legend()}</legend>
         <div class="seg">
-          <label class:is-on={filters.max === null}><input type="radio" name="max" checked={filters.max === null} onchange={() => setMax(null)} />{m.tasks_time_any()}</label>
+          <label class={{ 'is-on': filters.max === null }}><input type="radio" name="max" checked={filters.max === null} onchange={() => setMax(null)} />{m.tasks_time_any()}</label>
           {#each TIME_CAPS as cap (cap)}
-            <label class:is-on={filters.max === cap}>
+            <label class={{ 'is-on': filters.max === cap }}>
               <input type="radio" name="max" checked={filters.max === cap} onchange={() => setMax(cap)} />{m.tasks_time_up_to({ count: cap })}
             </label>
           {/each}

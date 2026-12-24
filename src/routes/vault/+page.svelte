@@ -80,7 +80,7 @@
 
   <section aria-labelledby="v-log">
     <h2 id="v-log" class="h-m">{m.vault_log_heading()}</h2>
-    <form method="post" action="?/log" class="stack" use:enhance>
+    <form method="post" action="?/log" class="stack" {@attach (el) => enhance(el).destroy}>
       <div class="field">
         <label for="v-name">{m.vault_field_name()}</label>
         <input id="v-name" name="volunteerName" class="input" autocomplete="name" required maxlength={FIELD_MAX.name} value={values.volunteerName ?? ''} aria-invalid={errors.has('volunteerName')} aria-describedby="v-name-hint" />
@@ -145,12 +145,12 @@
             </div>
             {#if claim.status === 'pending' || claim.status === 'expired'}
               <div class="claim__actions">
-                <form method="post" action="?/resend" use:enhance>
+                <form method="post" action="?/resend" {@attach (el) => enhance(el).destroy}>
                   <input type="hidden" name="id" value={claim.id} />
                   <button class="patch-btn patch-btn--plain patch-btn--small" type="submit">{m.vault_resend()}</button>
                 </form>
                 {#if claim.status === 'pending'}
-                  <form method="post" action="?/withdraw" use:enhance>
+                  <form method="post" action="?/withdraw" {@attach (el) => enhance(el).destroy}>
                     <input type="hidden" name="id" value={claim.id} />
                     <button class="patch-btn patch-btn--plain patch-btn--small" type="submit">{m.vault_withdraw()}</button>
                   </form>
@@ -166,7 +166,7 @@
   <section aria-labelledby="v-share">
     <h2 id="v-share" class="h-m">{m.vault_share_heading()}</h2>
     <p class="muted">{m.vault_share_intro()}</p>
-    <form method="post" action="?/profile" class="stack" use:enhance>
+    <form method="post" action="?/profile" class="stack" {@attach (el) => enhance(el).destroy}>
       <div class="field">
         <label for="v-handle">{m.vault_handle()}</label>
         <input id="v-handle" name="handle" class="input" autocapitalize="none" autocomplete="off" spellcheck="false" required minlength="3" maxlength="30" value={data.profile?.handle ?? ''} aria-invalid={Boolean(handleError)} aria-describedby="v-handle-hint" />

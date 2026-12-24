@@ -131,7 +131,7 @@
 <main
   id="main"
   tabindex="-1"
-  class:has-panel={!!kind}
+  class={{ 'has-panel': !!kind }}
   data-kind={kind ?? undefined}
 >
   {#if kind}
