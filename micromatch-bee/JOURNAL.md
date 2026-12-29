@@ -1,0 +1,25 @@
+# journal
+
+## 2026-12-28: the bee
+
+started this for the open agentic web challenge. it's a new site next to MicroMatch, not a mode inside it. the bee cuts one big job into small pieces and MicroMatch finds people for small jobs, so they'd fit together later.
+
+no server. a piece of work is a link with the text packed inside, and the finished piece comes back as another link. that gets rid of accounts and of us holding anyone's documents. the cost is that a job lives in one browser, which is fine for now :)
+
+each piece has a secret in its link and the return has to carry it. sending a piece back out makes a new secret, so the old link stops working.
+
+## 2026-12-28: who gets to approve
+
+returned text comes from strangers, so the agent that reads it only gets to leave notes. the agent that can ask for approval only gets what the reader noted, never the piece itself. splitting those two did more than any prompt wording could, because a tricked model still has no tool to misuse.
+
+approving and handing out both end at the same question the page's own buttons ask.
+
+## 2026-12-28: small things that bit me
+
+the runtime refuses `pattern` in a tool's input schema and then the whole assistant fails to load. use `maxLength` and check the rest in code.
+
+the "back" patches used to float up and down. looked nice, but a button that never holds still is hard to click, so now only the shadow moves.
+
+language is required when an agent starts a job, even for a contact list ("none"). when it was optional the scripted check left it out for a translation, and a small model could too.
+
+numbers get compared whole, so 8:15 vs 8:45 shows up as that and not as "15 is missing".
