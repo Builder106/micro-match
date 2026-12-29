@@ -1,6 +1,8 @@
 # HyperFrames composition sources; inline whitespace affects rendered video
 trailer/
 ui-demo/
+# Two plain sites with their own style and an unchanged copy of the agentic-web runtime
+micromatch-bee/
 project.inlang/.lix/
 project.inlang/.meta.json
 project.inlang/README.md

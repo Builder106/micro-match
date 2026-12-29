@@ -22,6 +22,7 @@ export default [
       '**/*.min.ts',
       'trailer/**',
       'ui-demo/**',
+      'micromatch-bee/**',
     ],
   },
 
