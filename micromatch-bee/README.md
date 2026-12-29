@@ -17,7 +17,7 @@ The Welcome Table, the town of Larkmoor, its people and its phone numbers are al
 2. Each piece becomes a link. The work is inside the link, so there is no account and no server.
 3. A volunteer opens the link, does the work and gets a link to send back.
 4. The page compares the finished piece with the original. In the sample job it finds that the last bus leaves at 8:15 in the original and 8:45 in the translation.
-5. A person at the organization reads each piece and sews it in. When all of them are in, the page gives back the whole document.
+5. A person at the organization reads each piece and approves it. When every piece is approved, the page gives back the whole document.
 
 All of this works without an AI key.
 
@@ -25,8 +25,8 @@ All of this works without an AI key.
 
 | Agent | Job | What it can change |
 | --- | --- | --- |
-| `bee_host` | Talks to the visitor and asks the other agents and the partner site for help | Can start a job. Can ask to hand out pieces or approve one |
-| `cutter` | Groups parts that belong together, suggests a shared word list, holds back private details | The cut and the word list, until pieces are handed out |
+| `bee_host` | Talks to the visitor and asks the other agents and the partner site for help | Can start a job. Can ask to share the pieces or approve one |
+| `cutter` | Groups parts that belong together, suggests a shared word list, holds back private details | The cut and the word list, until the pieces are shared |
 | `joiner` | Reads a returned piece beside the original | Can leave a note |
 
 Anyone with a link can send text back, so a returned piece could contain instructions meant for an AI. The agent that reads returned text (`joiner`) has no tool for approving it. The agent that can ask for approval (`bee_host`) gets what `joiner` noted, which may quote a few words, and never opens the text itself. Handing out pieces and approving one always open a question on the page, and only a click there says yes. `tests/agents.test.mjs` runs these rules with a scripted model that has been tricked.
@@ -48,7 +48,7 @@ It works the other way as well. Someone at the Welcome Table can ask how many vo
 <open-pieces src="open-pieces.json"></open-pieces>
 ```
 
-On the Bee, choose "Put the open pieces on your website" to get the `open-pieces.json` file. If your site has its own agents, `open-pieces-action.js` lets them, and agents on other sites, find a piece that fits someone's time and language. The Welcome Table uses both files.
+On the Bee, choose "Share the other pieces", then "Show them on our website instead", to get the `open-pieces.json` file. If your site has its own agents, `open-pieces-action.js` lets them, and agents on other sites, find a piece that fits someone's time and language. The Welcome Table uses both files.
 
 ## Run it
 
@@ -64,7 +64,7 @@ node agentic-web/skills/agentify-website/scripts/serve_site.mjs micromatch-bee/w
 
 Run the two servers in separate terminals, then open http://127.0.0.1:8090/ and http://localhost:8091/. The different host names keep one site's saved key away from the other.
 
-To talk to the agents, open "AI model settings" on the page and add a key from an AI provider. The key stays in your browser and goes only to that provider. Use one with a low spending limit.
+To talk to the agents, press "Connect a free account" and approve it on OpenRouter, or open "I have my own AI key" and paste one from another provider. The key stays in your browser and goes only to that provider. Use one with a low spending limit. The agents and their tools are hidden at first. To watch them work, open "How it works" and turn on "Show what the AI is doing behind the scenes".
 
 Run the tests, and the challenge's own check:
 

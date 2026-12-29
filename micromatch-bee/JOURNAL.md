@@ -23,3 +23,13 @@ the "back" patches used to float up and down. looked nice, but a button that nev
 language is required when an agent starts a job, even for a contact list ("none"). when it was optional the scripted check left it out for a translation, and a small model could too.
 
 numbers get compared whole, so 8:15 vs 8:45 shows up as that and not as "15 is missing".
+
+## 2026-12-28: way too technical
+
+the first version read like a tool for me. the assistant opened on key settings, the pieces showed raw links, and everything was "sewn in" or "handed out". someone running a food pantry would've closed the tab.
+
+now there's one connect button, a plain chat with a few questions you can tap, and a ready-made message to copy or email for each piece. the agent view is still there behind a checkbox in "how it works".
+
+tried hiding the message box until an account is connected. the conformance check looks for it while the page is still loading, so it only passed sometimes. the box always shows now, and sending too early points at the connect button.
+
+one sneaky bug: leaving a text field saves and redraws, which could swap out the button you were halfway through clicking. drawing waits for the click to finish now.
