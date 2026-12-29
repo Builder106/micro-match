@@ -59,3 +59,11 @@ the budget is small on purpose. there's a limit per visitor, and the key has its
 the quilt filled the whole page. six loud patterns, two dark and white cards, two red buttons, a word list, a chat with three suggestions and a paragraph under it. pretty in a screenshot, exhausting to use.
 
 now it's a yellow half (what this is, ask the bee) and a white half (the job as a plain list). the quilt is one strip of small squares down the list. everything else waits until you ask for it.
+
+## 2026-12-29: free model first
+
+switched to glm 5.3's free version on openrouter. of the free ones that can use tools it's the only one hosted by someone who promises not to keep the text.
+
+it thinks a lot by default, 40 seconds for one check. low effort gets that to about 6 and it still finds the 72.
+
+the free calls are 1,000 a day for the whole account, and they were already gone when i tried. no paid backup though. when they run out the bee just says so and the rest of the page carries on.

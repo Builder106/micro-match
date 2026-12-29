@@ -33,8 +33,8 @@ test("a question goes out with the site's key, model and limits, whatever the pa
   assert.equal(reply.status, 200);
   assert.equal(text, "data: [DONE]\n\n");
   assert.equal(sent[0].headers.Authorization, "Bearer test-key");
-  assert.deepEqual(Object.keys(sent[0].body).sort(), ["max_tokens", "messages", "model", "provider", "stream"]);
-  assert.equal(sent[0].body.model, "anthropic/claude-haiku-5.5");
+  assert.deepEqual(Object.keys(sent[0].body).sort(), ["max_tokens", "messages", "model", "provider", "reasoning", "stream"]);
+  assert.equal(sent[0].body.model, "z-ai/glm-5.3:free");
   assert.equal(sent[0].body.max_tokens, 4000);
   assert.deepEqual(sent[0].body.provider, { zdr: true });
 });
@@ -72,6 +72,8 @@ test("a provider's error reaches the visitor as one plain sentence", async () =>
     assert.match(text, /^The Bee /);
     assert.doesNotMatch(text, /key|sk-/);
   }
+  const spent = await ask({ provider: () => Response.json({ error: { message: "Rate limit exceeded: free-models-per-day-high-balance." } }, { status: 429 }) });
+  assert.match(spent.text, /free answers for today/);
   const { reply } = await ask({ provider: () => { throw new TypeError("fetch failed"); } });
   assert.equal(reply.status, 502);
 });

@@ -1,5 +1,5 @@
 // Starts the browser runtime in the page's assistant section and keeps the panel plain: a chat
-// and a few things to ask. The site pays for the answers (api/v1/chat/completions.mjs).
+// and a few things to ask. The site makes the model calls (api/v1/chat/completions.mjs).
 
 const $ = (selector) => document.querySelector(selector);
 

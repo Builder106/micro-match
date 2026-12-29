@@ -32,11 +32,11 @@ Anyone with a link can send text back, so a returned piece could contain instruc
 
 The model's suggestions go through the same checks as a person's. A cut that loses a paragraph, uses one twice or makes a piece longer than 30 minutes is refused, and so is a word list with words the document does not contain.
 
-## Who pays for the AI
+## Where the answers come from
 
-The agents run in the visitor's browser. Each time one needs the model, it calls `bee/api/v1/chat/completions.mjs`, a small function on the Bee's own address. The function adds the site's OpenRouter key, sends the call to Claude Haiku 5.5 and passes the answer back. The key never reaches the browser.
+The agents run in the visitor's browser. Each time one needs the model, it calls `bee/api/v1/chat/completions.mjs`, a small function on the Bee's own address. The function adds the site's OpenRouter key, sends the call to GLM 5.3, which is free there, and passes the answer back. An account gets a limited number of free calls a day, and there is no paid model behind it. The key never reaches the browser.
 
-The function stores and logs none of the text, and it tells OpenRouter to use only companies that keep none of it. It answers only the Bee's own page and agents. Each visitor can make 100 calls in ten minutes, enough for at least a dozen questions, and the key has a spending limit. If the budget runs out, the Bee says so and the rest of the page keeps working.
+The function stores and logs none of the text, and it tells OpenRouter to use only companies that keep none of it. It answers only the Bee's own page and agents. Each visitor can make 100 calls in ten minutes, enough for at least a dozen questions, and nothing it does costs money. If the day's free calls run out, the Bee says so and the rest of the page keeps working.
 
 To host your own copy, deploy `bee/` to Vercel and set `OPENROUTER_API_KEY`. Then put your address in `HOME` in that function and in `llm_router.base_url` in `bee/agent-manifest.json`.
 
@@ -69,7 +69,7 @@ node agentic-web/skills/agentify-website/scripts/serve_site.mjs micro-match/micr
 
 Then open http://127.0.0.1:8090/.
 
-You can talk to the agents right away. There is no account to make and no key to paste, because the site pays for the answers. A copy running on your computer uses the live site for them too. The agents and their tools are hidden at first. To watch them work, open "How it works" and turn on "Show what the AI is doing behind the scenes".
+You can talk to the agents right away. There is no account to make and no key to paste, because the site makes the calls with its own key. A copy running on your computer uses the live site for them too. The agents and their tools are hidden at first. To watch them work, open "How it works" and turn on "Show what the AI is doing behind the scenes".
 
 Run the tests, and the challenge's own check:
 

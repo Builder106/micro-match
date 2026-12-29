@@ -1,8 +1,9 @@
-// Pays for the Bee's model calls, so a visitor never needs an account or a key. The agents
+// Makes the Bee's model calls with the site's own key, so a visitor never needs an account or a key. The agents
 // run in the visitor's browser. This adds the site's key to each of their calls and streams
 // the answer back. It keeps no text and logs none.
 
-const MODEL = "anthropic/claude-haiku-5.5";
+// Free, and there is no paid model behind it, so the Bee can never run up a bill.
+const MODEL = "z-ai/glm-5.3:free";
 const MAX_ANSWER_TOKENS = 4000;
 const MAX_BYTES = 200_000;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -64,6 +65,7 @@ export async function POST(request) {
       headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: MODEL,
+        reasoning: { effort: "low" }, // With more, one question can take 40 seconds.
         max_tokens: MAX_ANSWER_TOKENS,
         messages: body.messages,
         stream: body.stream === true,
@@ -78,10 +80,10 @@ export async function POST(request) {
   }
   if (!answer.ok) {
     console.error("OpenRouter refused with status", answer.status);
-    await answer.body?.cancel();
-    // 402 and 403 mean that the site's budget is spent, so trying again won't help.
-    return answer.status === 402 || answer.status === 403
-      ? refuse(503, "The Bee has used up its budget for answering questions. Everything else on the page still works.")
+    // The account gets a limited number of free calls a day, and trying again won't bring more.
+    const spent = answer.status === 402 || answer.status === 403 || (await answer.text()).includes("free-models-per-day");
+    return spent
+      ? refuse(503, "The Bee has used up its free answers for today. Everything else on the page still works.")
       : refuse(answer.status === 429 ? 429 : 502, "The Bee can't answer right now. Try again in a minute.");
   }
   return new Response(answer.body, { headers: { ...headers, "Content-Type": answer.headers.get("content-type") ?? "text/event-stream" } });

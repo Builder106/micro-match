@@ -18,7 +18,7 @@
     },
 
     "llm_config": {
-        "model_name": "anthropic/claude-haiku-5.5"
+        "model_name": "z-ai/glm-5.3:free"
     },
 
     "max_steps": 12,
