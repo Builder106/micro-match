@@ -3,6 +3,12 @@
 > random notes on decisions, pivots, bugs, and whatever else is worth remembering later.
 > newest stuff at the top.
 
+## 2026-12-29: moved the bee in here #decision
+
+MicroMatch Bee started as its own repo, mostly so the hackathon work was easy to tell apart from the app. now it's in `micromatch-bee/` with its ten commits replayed, so the dates still show what's new.
+
+it stays its own thing for now: plain pages, no build, nothing shared with the app. lint and format skip it because it carries an unchanged copy of the challenge's runtime. its own notes are in `micromatch-bee/JOURNAL.md`.
+
 ## 2026-11-26: prevented double-click badge mints on off-platform claims #decision
 
 off-platform badge confirmation now passes a deterministic row ID (`vault_<claimId>`, or hashed for long IDs) to `awardBadge`, so concurrent confirm clicks hit a `409` at Appwrite instead of minting duplicate badges (`409` closes the claim cleanly). provisioned the prod and `_qa` tables in `micromatch-prod` and updated `verify-staging.ts`.

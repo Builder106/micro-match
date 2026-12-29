@@ -4,7 +4,9 @@ MicroMatch Bee helps a small organization split a big job into pieces that volun
 
 Plenty of people would give 20 minutes. Few can take on a 1,000-word handbook. The name comes from the quilting bee, where neighbors each sewed a part of the same quilt.
 
-This is an entry for the Open Agentic Web Challenge. The repository has two websites that can ask each other for help:
+This is an entry for the Open Agentic Web Challenge. MicroMatch, the volunteering app in the rest of this repository, existed before the challenge. Everything in this folder was made for it, and none of it uses the app's code, accounts or data. The Bee borrows MicroMatch's name, colors and quilt patterns.
+
+There are two websites here, and they can ask each other for help:
 
 - `bee/` is MicroMatch Bee.
 - `welcome-table/` is the Welcome Table, a made-up community supper with open pieces on its door.
@@ -54,12 +56,13 @@ On the Bee, choose "Share the other pieces", then "Show them on our website inst
 
 You need Node 22 or later. There is nothing to install or build.
 
-The server comes from the challenge's own repository, so clone that next to this one:
+The server comes from the challenge's own repository, so clone both into the same folder:
 
 ```shell
 git clone https://github.com/cognizant-ai-lab/agentic-web
-node agentic-web/skills/agentify-website/scripts/serve_site.mjs micromatch-bee/bee --port 8090 --open-as 127.0.0.1
-node agentic-web/skills/agentify-website/scripts/serve_site.mjs micromatch-bee/welcome-table --port 8091 --open-as localhost
+git clone https://github.com/Builder106/micro-match
+node agentic-web/skills/agentify-website/scripts/serve_site.mjs micro-match/micromatch-bee/bee --port 8090 --open-as 127.0.0.1
+node agentic-web/skills/agentify-website/scripts/serve_site.mjs micro-match/micromatch-bee/welcome-table --port 8091 --open-as localhost
 ```
 
 Run the two servers in separate terminals, then open http://127.0.0.1:8090/ and http://localhost:8091/. The different host names keep one site's saved key away from the other.
@@ -69,7 +72,7 @@ To talk to the agents, press "Connect a free account" and approve it on OpenRout
 Run the tests, and the challenge's own check:
 
 ```shell
-npm test
+npm test --prefix micro-match/micromatch-bee
 node agentic-web/conformance/check_site.mjs http://127.0.0.1:8090/ --local-site
 ```
 
@@ -80,7 +83,7 @@ node agentic-web/conformance/check_site.mjs http://127.0.0.1:8090/ --local-site
 - `bee/micromatch_bee.hocon` has the agents' instructions. After a change, rebuild the published file:
 
 ```shell
-node agentic-web/skills/agentify-website/scripts/build_network.mjs bee/micromatch_bee.hocon --manifest bee/agent-manifest.json
+node agentic-web/skills/agentify-website/scripts/build_network.mjs micro-match/micromatch-bee/bee/micromatch_bee.hocon --manifest micro-match/micromatch-bee/bee/agent-manifest.json
 ```
 
 - `scripts/make-board.mjs` rewrites the Welcome Table's board after a change to the sample jobs or the kit.

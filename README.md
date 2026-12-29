@@ -82,6 +82,10 @@ Volunteers pick tasks that match their skills, submit their work, and earn verif
 
 There's a [trailer](trailer/) and a vertical [social cut](ui-demo/), both made in HyperFrames from the same footage.
 
+## 🧵 MicroMatch Bee
+
+[MicroMatch Bee](micromatch-bee/) is a separate site for jobs too big for one volunteer. It splits a translation or a contact list into pieces of about 20 minutes, then puts the finished pieces back together. It's an entry for the Open Agentic Web Challenge and doesn't use this app's accounts or data.
+
 ## ✨ Key Features
 
 - **Bite-sized task feed**: Filter by time (`≤15 / ≤20 / ≤30 min`), cause hashtags, or shortest duration first.
