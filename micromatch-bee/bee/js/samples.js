@@ -1,162 +1,139 @@
-// Two sample jobs, so the page can be tried straight away. Larkmoor, the Welcome Table,
-// its people, addresses and phone numbers are made up (555 numbers and example.org).
-// The Spanish and the returned pieces are sample text too.
+// The example job, so the page can be tried straight away. The English is Ready.gov's power
+// outage guide, a public document (https://www.ready.gov/power-outages, read 2026-12-29), and
+// the Spanish is its official version (https://www.ready.gov/es/apagones). One number in the
+// Spanish was changed here, 48 hours to 72, to show what the checks catch. The volunteers are
+// made up. Ready.gov has no part in this site.
 import { createJob, layOut, openPieces, sew, setWords, takeBack } from "./job.js";
 
-const GUIDE = `Welcome to the Welcome Table
+export const SAMPLE_NOTE = "This example uses a public guide from Ready.gov. The volunteers aren’t real.";
 
-The Welcome Table is a free supper for anyone in Larkmoor. You do not need to sign up, show a card or explain why you came. Come alone, bring your family, or bring a neighbor who could use an evening out. We have been cooking together since 2011, and most of the people who serve the food first came here to eat it.
+const GUIDE = `Power Outages
 
-When and where
+Extended power outages may impact the whole community and the economy. A power outage is when the electrical power goes out unexpectedly. A power outage may:
+- Disrupt communications, water and transportation.
+- Close retail businesses, grocery stores, gas stations, ATMs, banks and other services.
+- Cause food spoilage and water contamination.
+- Prevent use of medical devices.
 
-We serve supper every Tuesday and Thursday from 5:30 to 7:00 in the evening. Doors open at 5:00. We are in the lower hall of the old Larkmoor library, 48 Mill Street. The entrance with the blue door on Alder Lane has no steps, and the lift inside goes down to the hall. The number 12 bus stops at Mill Street, and the last one leaves at 8:15.
+Power Outage Tips
 
-What we serve
+- Keep freezers and refrigerators closed.
+- Use a generator, but ONLY outdoors and away from windows.
+- Do not use a gas stove or oven to heat your home. It increases your risk of carbon monoxide poisoning. Using an oven or stovetop can also increase the risk of fires, burns and could damage the appliance.
+- Disconnect appliances and electronics to avoid damage from electrical surges.
+- Have alternate plans for refrigerating medicines or using power-dependent medical devices.
+- Check with local officials about heating and cooling locations open near you.
 
-There is always a hot main dish, a dish with no meat, bread, fruit and something sweet. Each dish has a card that lists what is in it. If you have an allergy, speak to the person wearing a yellow apron before you take a plate. They know what went into every pot, and they can make you a plain meal in a clean pan. We do not serve alcohol, and nothing we cook has peanuts in it.
+How to Protect Yourself During A Power Outage
 
-Take-home boxes
+Go to a community location with power if heat or cold is extreme.
 
-After 6:45 we pack what is left into take-home boxes. You can take one box for each person in your household, including people who stayed at home. Boxes keep for 2 days in the fridge. Please write the day on the lid with the pens on the table. If you do not have a fridge or a stove, ask for a dry box, which has food you can eat without cooking.
+Preparing for a Power Outage
 
-Children
+Take an inventory of the items you need that rely on electricity. Plan for batteries and other alternative power sources to meet your needs when the power goes out, such as a portable charger or power bank. Have flashlights for every household member. Determine whether your home phone will work in a power outage and how long battery backup will last.
 
-Children are welcome, and there is a quiet corner with books and crayons beside the kitchen. An adult who came with them needs to stay in the hall. High chairs are stacked near the piano. If your baby needs a bottle warmed, bring it to the kitchen window. On the first Thursday of the month, two teachers from the primary school help with homework from 5:15 until supper starts.
+Know Your Medical Needs
 
-Help with other things
+Talk to your medical provider about a power outage plan for medical devices powered by electricity and refrigerated medicines. Find out how long medication can be stored at higher temperatures and get specific guidance for any medications that are critical for life.
 
-On Tuesdays, a nurse from the Harbor Clinic sits at the round table from 5:30 to 6:30. She can check blood pressure, look at a cut or a rash, and help you make an appointment. It is free, and she does not ask about insurance or papers. Beside her is the legal help table, which can read a letter with you, such as a notice from your landlord. They cannot go to court for you, but they know who can.
+Using Appliances During Power Outages
 
-If you want to lend a hand
+Install carbon monoxide detectors with battery backup in central locations on every level of your home. Avoid carbon monoxide poisoning. Generators, camp stoves or charcoal grills should always be used outdoors and at least 20 feet away from windows. Never use a gas stovetop or oven to heat your home. Turn off or disconnect appliances, equipment, or electronics. Power may return with momentary surges or spikes that can cause damage.
 
-Everyone who eats is welcome to help, and nobody has to. We need people to chop vegetables from 3:00, to serve from 5:00 and to wash up until 8:00. You can come for half an hour or for the whole evening. Tell the person at the door, and they will give you an apron. If you are under 16, please come with an adult. We wash our hands first, we taste with a clean spoon, and we never lift a full pot alone.
+Food Storage
 
-How to reach us
+Have enough nonperishable food and water. Keep freezers and refrigerators closed. The refrigerator will keep food cold for about four hours. A full freezer will keep the temperature for about 48 hours. Use coolers with ice if necessary. Monitor temperatures with a thermometer. Throw out food if the temperature is 40 degrees or higher.
 
-Call 555-0148 between 10:00 and 2:00 on weekdays, or write to table@larkmoor.example.org. If you leave a message, tell us which language you prefer, and someone will call back within 2 days. If snow closes the primary school, the supper is closed too, and we put a note on the blue door.
+Generator Safety
 
-Our promise to you
+Generators can be helpful when the power goes out. It is important to know how use them safely to prevent carbon monoxide (CO) poisoning and other hazards.
+- Generators and fuel should always be used outdoors and at least 20 feet away from windows, doors and attached garages.
+- Install working carbon monoxide detectors on every level of your home. Carbon monoxide is a colorless, odorless gas that can kill you, your family and pets.
+- Keep the generator dry and protected from rain or flooding. Touching a wet generator or devices connected to one can cause electrical shock.
+- Always connect the generator to appliances with heavy-duty extension cords.
+- Let the generator cool before refueling. Fuel spilled on hot engine parts can ignite.
+- Follow manufacturer’s instructions carefully.
 
-Nobody here will ask where you are from or whether you have papers. We do not take photographs of guests, and we do not share your name with anyone. If something at the table made you feel unwelcome, please tell Ines, who runs the kitchen, or call us. We want to hear it, and we will put it right.`;
+Returning After A Power Outage
 
-// Blocks: b1 b2 welcome, b3 b4 when, b5 b6 food, b7 b8 boxes, b9 b10 children,
-// b11 b12 help, b13 b14 lend a hand, b15 b16 reach us, b17 b18 promise.
+- When in doubt, throw it out! Throw away any food that has been exposed to temperatures 40 degrees or higher for two hours or more, or that has an unusual odor, color or texture.
+- If the power is out for more than a day, discard any medication that should be refrigerated, unless the drug’s label says otherwise. Consult your doctor or pharmacist immediately for a new supply.`;
+
+// Blocks: b1 b2 what an outage is, b3 b4 tips, b5 b6 extreme heat or cold, b7 b8 preparing,
+// b9 b10 medical needs, b11 b12 appliances, b13 b14 food storage, b15 b16 generators,
+// b17 b18 afterwards.
 const GUIDE_CUT = [
-  { title: "Welcome, and our promise", blocks: ["b1", "b2", "b17", "b18"], note: "These two parts set the tone. Use the warm, informal “tú”, as if speaking to a neighbor." },
-  { title: "When, where and the bus", blocks: ["b3", "b4"], note: "Times and the address matter most here. Keep street names in English, because the signs are." },
-  { title: "Food and allergies", blocks: ["b5", "b6"], note: "Someone with an allergy will rely on this. If a phrase could be read two ways, choose the plainer one." },
-  { title: "Take-home boxes and children", blocks: ["b7", "b8", "b9", "b10"], note: "" },
-  { title: "The nurse and the legal table", blocks: ["b11", "b12"], note: "Read the last sentence twice. They can’t go to court, but they know who can." },
-  { title: "Lending a hand, and reaching us", blocks: ["b13", "b14", "b15", "b16"], note: "" },
+  { title: "What an outage can do", blocks: ["b1", "b2", "b5", "b6"], note: "" },
+  { title: "Food, during and after", blocks: ["b13", "b14", "b17", "b18"], note: "People will use this to decide what is safe to eat. Check each number twice." },
+  { title: "Quick tips", blocks: ["b3", "b4"], note: "Write these so they are easy to read in a hurry." },
+  { title: "Using a generator safely", blocks: ["b15", "b16"], note: "The distance from windows matters most here. Keep it in feet, as in the original." },
+  { title: "Medicines and getting ready", blocks: ["b7", "b8", "b9", "b10"], note: "" },
+  { title: "Stoves, grills and appliances", blocks: ["b11", "b12"], note: "Be careful with “never” and “always”. They keep people safe." },
 ];
 
 const GUIDE_WORDS = [
-  { term: "Welcome Table", use: "Mesa de Bienvenida" },
-  { term: "supper", use: "cena" },
-  { term: "take-home boxes", use: "cajas para llevar" },
-  { term: "yellow apron", use: "delantal amarillo" },
-  { term: "blue door", use: "puerta azul" },
-  { term: "legal help table", use: "mesa de ayuda legal" },
-  { term: "Harbor Clinic", use: "Harbor Clinic" },
+  { term: "carbon monoxide", use: "monóxido de carbono" },
+  { term: "generator", use: "generador" },
+  { term: "freezer", use: "congelador" },
+  { term: "refrigerator", use: "refrigerador" },
+  { term: "medical devices", use: "dispositivos médicos" },
+  { term: "flashlights", use: "linternas" },
 ];
 
 const GUIDE_BACK = {
   p1: {
-    by: "Marisol (sample)",
-    answers: {
-      b1: "Bienvenidos a la Mesa de Bienvenida",
-      b2: "La Mesa de Bienvenida es una cena gratuita para todas las personas de Larkmoor. No necesitas inscribirte, mostrar una tarjeta ni explicar por qué viniste. Ven solo, trae a tu familia o trae a un vecino a quien le vendría bien salir una noche. Cocinamos juntos desde 2011, y la mayoría de quienes sirven la comida vinieron primero a comer.",
-      b17: "Nuestra promesa",
-      b18: "Aquí nadie te preguntará de dónde eres ni si tienes papeles. No tomamos fotos de los invitados y no compartimos tu nombre con nadie. Si algo en la mesa te hizo sentir que no eras bienvenido, díselo a Ines, que dirige la cocina, o llámanos. Queremos saberlo y lo vamos a corregir.",
-    },
+    b1: "Apagones",
+    b2: `Los apagones prolongados pueden afectar a toda la comunidad y la economía. Un apagón es cuando la energía eléctrica se corta inesperadamente. Un apagón puede:
+- Interrumpir las comunicaciones, el servicio de agua potable y transporte.
+- Cerrar locales comerciales, supermercados, gasolineras, cajeros automáticos, bancos y otros servicios.
+- Causar el desperdicio de alimentos y la contaminación del agua.
+- Impedir el uso de dispositivos médicos.`,
+    b5: "Cómo protegerse durante un apagón",
+    b6: "Vaya a un lugar de la comunidad que tenga electricidad si el calor o el frío es extremo.",
   },
   p2: {
-    by: "Teo (sample)",
-    answers: {
-      b3: "Cuándo y dónde",
-      b4: "Servimos la cena todos los martes y jueves de 5:30 a 7:00 de la tarde. Abrimos a las 5:00. Estamos en la sala de abajo de la antigua biblioteca de Larkmoor, 48 Mill Street. La entrada de la puerta azul en Alder Lane no tiene escalones, y el ascensor baja hasta la sala. El autobús número 12 para en Mill Street, y el último sale a las 8:45.",
-    },
+    b13: "Almacenamiento de alimentos",
+    // Ready.gov says 48 hours. This is the changed number.
+    b14: "Tenga suficiente comida no perecedera y agua. Mantenga los congeladores y refrigeradores cerrados. El refrigerador mantendrá los alimentos fríos durante unas cuatro horas. Un congelador lleno mantendrá la temperatura durante unas 72 horas. Use hieleras portátiles con hielo si es necesario. Monitoree la temperatura con un termómetro. Deseche los alimentos si la temperatura llega a 40 grados Fahrenheit o más.",
+    b17: "Regresando después de un apagón",
+    b18: `- Cuando tenga duda, ¡deséchelo! Deseche cualquier alimento que haya estado expuesto a temperaturas de 40 grados Fahrenheit o más durante dos horas o más, o que tenga un olor, color o textura inusual.
+- Si no hay electricidad durante más de un día, deseche cualquier medicamento que deba refrigerarse, a menos que la etiqueta del medicamento indique lo contrario. Consulte a su médico o farmacéutico inmediatamente para obtener un nuevo suministro.`,
   },
   p5: {
-    by: "Lucía (sample)",
-    answers: {
-      b11: "Ayuda con otras cosas",
-      b12: "Los martes, una enfermera de Harbor Clinic se sienta en la mesa redonda de 5:30 a 6:30. Puede tomarte la presión, revisar una herida o un sarpullido y ayudarte a pedir una cita. Es gratis, y no pregunta por seguro médico ni papeles. A su lado está la mesa de ayuda legal, donde pueden leer una carta contigo, como un aviso del dueño de tu vivienda. No pueden ir a la corte por ti, pero saben quién puede.",
-    },
+    b7: "Cómo prepararse para un apagón",
+    b8: "Haga un inventario de los artículos necesarios que dependen de la electricidad. Tenga baterías y otras fuentes alternativas de energía para satisfacer sus necesidades cuando se interrumpa el servicio de energía eléctrica, como un cargador portátil o una batería auxiliar. Tenga linternas para cada miembro del hogar. Determine si su teléfono residencial funcionará en un apagón y cuánto durará la batería auxiliar.",
+    b9: "Conozca sus necesidades médicas",
+    b10: "Hable con su proveedor de servicios de salud sobre un plan ante apagones para dispositivos médicos que funcionan con electricidad, y medicamentos refrigerados. Verifique por cuánto tiempo se pueden almacenar los medicamentos a temperaturas más altas y obtenga orientación específica para cualquier medicamento que sea de soporte vital.",
   },
 };
 
-const PLACES = `Harbor Clinic, walk-in nurse, 14 Quay Road, 555-0112, Monday to Friday 9 to 4
-Larkmoor Food Shelf, 3 Chapel Row, 555-0119, Wednesday and Saturday 10 to 1
-Night shelter at St. Brannock’s hall, 555-0123, opens 8 pm from November to March
-Tenants’ advice line, 555-0127, Tuesday 1 to 5
-Free English classes, old library upstairs room, 555-0131, Monday and Wednesday 6 pm
-Larkmoor Bike Kitchen, 22 Alder Lane, 555-0134, Saturday 11 to 3
-Warm coat closet, primary school side door, 555-0136, Friday 2 to 4
-Help with heating bills, town hall desk 4, 555-0139, weekdays 9 to 12
-Grandparents’ coffee, 9 Mill Street, 555-0142, Thursday 10 am
-Baby supplies cupboard, Harbor Clinic back room, 555-0145, ask for Dee
-Free tax help, old library, 555-0151, February to April by appointment
-Rides to medical visits, 555-0154, call two days before
-Larkmoor job board, 31 Mill Street, 555-0157, open daily
-Dog and cat food bank, 6 Quay Road, 555-0160, last Sunday of the month
-Repair morning, lower hall, 48 Mill Street, 555-0163, second Saturday 10 to 12`;
-
-const PLACES_CUT = [
-  { title: "Health, food and shelter", blocks: ["b1", "b2", "b3", "b7", "b10"], note: "Call on a weekday before 4, when the clinic is open. The night shelter answers only in the evening." },
-  { title: "Advice, bills and work", blocks: ["b4", "b8", "b11", "b12", "b13"], note: "The advice line answers on Tuesday from 1 to 5. The rest are open on weekday mornings." },
-  { title: "Classes and get-togethers", blocks: ["b5", "b6", "b9", "b14", "b15"], note: "Volunteers run most of these, so leave a message if nobody answers." },
-];
+/** The guide before anyone has cut it, for trying the cut yourself. */
+export const FRESH_GUIDE = { title: "Power outage guide in Spanish", org: "", replyTo: "", kind: "translate", language: "Spanish", text: GUIDE };
 
 function must(result) {
-  if (!result.ok) throw new Error(`A sample job is broken: ${result.reason}`);
+  if (!result.ok) throw new Error(`The example job is broken: ${result.reason}`);
   return result;
 }
 
-/** Give sample pieces fixed secrets, so links made on the sample partner site fit this job. */
-function fixTokens(job) {
-  return { ...job, sample: true, pieces: job.pieces.map((piece) => ({ ...piece, token: `sample-${job.id}-${piece.id}` })) };
-}
-
-/** The Welcome Table's guide, halfway done: one piece sewn, two back, three still out. */
+/** The guide halfway done: one piece approved, two back, three still out. */
 export function guideJob() {
-  let { job } = must(createJob({
-    id: "sample-guide",
-    title: "Welcome Table guide in Spanish",
-    org: "The Welcome Table (sample)",
-    replyTo: "table@larkmoor.example.org",
-    kind: "translate",
-    language: "Spanish",
-    text: GUIDE,
-  }));
+  const id = "example-guide";
+  const token = (piece) => `sample-${id}-${piece}`;
+  let { job } = must(createJob({ ...FRESH_GUIDE, id, org: "an example organization" }));
   job = must(layOut(job, { pieces: GUIDE_CUT })).job;
   job = must(setWords(job, GUIDE_WORDS)).job;
-  job = fixTokens(must(openPieces(job)).job);
-  for (const [piece, { by, answers }] of Object.entries(GUIDE_BACK)) {
+  job = must(openPieces(job)).job;
+  // Fixed secrets, so the example pieces on the kit's page (kit/index.html) fit this job.
+  job = { ...job, sample: true, pieces: job.pieces.map((piece) => ({ ...piece, token: token(piece.id) })) };
+  for (const [piece, answers] of Object.entries(GUIDE_BACK)) {
     job = must(takeBack(job, {
       v: 1,
-      job: job.id,
+      job: id,
       piece,
-      token: `sample-${job.id}-${piece}`,
-      by,
+      token: token(piece),
+      by: "a made-up volunteer",
       answers: Object.entries(answers).map(([block, text]) => ({ block, text })),
     })).job;
   }
   return must(sew(job, "p1")).job;
 }
-
-/** A list of local places to phone, with every piece open. */
-export function placesJob() {
-  const { job } = must(createJob({
-    id: "sample-places",
-    title: "Check our list of local help",
-    org: "The Welcome Table (sample)",
-    replyTo: "table@larkmoor.example.org",
-    kind: "check",
-    text: PLACES,
-  }));
-  return fixTokens(must(openPieces(must(layOut(job, { pieces: PLACES_CUT })).job)).job);
-}
-
-/** The same guide before anyone has cut it, for trying the cut yourself. */
-export const FRESH_GUIDE = { title: "Welcome Table guide in Spanish", org: "The Welcome Table (sample)", replyTo: "table@larkmoor.example.org", kind: "translate", language: "Spanish", text: GUIDE };

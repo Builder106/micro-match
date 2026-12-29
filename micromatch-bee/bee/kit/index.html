@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Show your open pieces on your own website | MicroMatch Bee</title>
+  <meta name="description" content="Two small files let any website show the pieces of a volunteer job that still need someone.">
+  <meta name="theme-color" content="#F4BE4F">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="page.css">
+  <script type="module" src="open-pieces.js"></script>
+</head>
+<body class="kit">
+  <main>
+    <p><a href="../">Back to MicroMatch Bee</a></p>
+    <h1>Show your open pieces on your own website</h1>
+    <p>Visitors can pick a piece that suits them and start right away. This is how it looks:</p>
+    <open-pieces src="open-pieces.json"></open-pieces>
+    <p class="fine">These are the open pieces of the example on the front page. The text is a public guide from Ready.gov.</p>
+
+    <section class="sheet" aria-labelledby="add-title">
+      <h2 id="add-title">Add it to your site</h2>
+      <ol class="steps">
+        <li>On MicroMatch Bee, choose “Share the other pieces”, then “Show them on our website instead”, and save <b>open-pieces.json</b>.</li>
+        <li>Save <a href="open-pieces.js" download>open-pieces.js</a> too, and put both files next to your page.</li>
+        <li>Paste these two lines where the pieces should appear:
+          <pre tabindex="0"><code>&lt;script type="module" src="open-pieces.js"&gt;&lt;/script&gt;
+&lt;open-pieces src="open-pieces.json"&gt;&lt;/open-pieces&gt;</code></pre></li>
+      </ol>
+      <p>The list uses your own site’s fonts and colors. It doesn’t change by itself, so save a new open-pieces.json when pieces come back.</p>
+      <p>Does your site have its own AI assistant? Add <a href="open-pieces-action.js" download>open-pieces-action.js</a> as well, and the assistant can find a piece that fits someone’s time and language.</p>
+    </section>
+  </main>
+</body>
+</html>

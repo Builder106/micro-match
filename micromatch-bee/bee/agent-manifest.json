@@ -11,10 +11,9 @@
       ],
       "sample_queries": [
         "What has come back, and what needs a closer look?",
-        "Read the piece about the bus and note anything that doesn't match the original.",
+        "Read the piece about food and note anything that doesn't match the original.",
         "How many 20-minute pieces would a 3,000-word handbook make?",
-        "Approve the piece about the nurse and the legal table.",
-        "Which pieces are waiting at the Welcome Table?",
+        "Approve the piece about medicines.",
         "Can you email the volunteers for me?"
       ]
     }
@@ -24,13 +23,11 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [
-    "http://localhost:8091"
-  ],
+  "allowed_peers": [],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+    "note": "Calls no other sites."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

@@ -2,9 +2,9 @@
 // agents' tools call these same methods. Nothing here touches the DOM.
 import * as Job from "./job.js";
 import { linkFor } from "./links.js";
-import { guideJob, placesJob } from "./samples.js";
+import { guideJob } from "./samples.js";
 
-const STORE = "micromatch-bee";
+const STORE = "micromatch-bee-jobs";
 const refuse = (reason, field = "") => ({ ok: false, reason, field });
 
 function load(storage) {
@@ -22,10 +22,10 @@ export class Bench {
     this.storage = storage;
     this.base = base;
     this.onChange = onChange;
-    const samples = { "sample-guide": guideJob(), "sample-places": placesJob() };
+    const example = guideJob();
     const saved = load(storage);
-    this.jobs = { ...samples, ...saved?.jobs };
-    this.current = saved?.current ?? "sample-guide";
+    this.jobs = { [example.id]: example, ...saved?.jobs };
+    this.current = saved?.current ?? example.id;
     this.previous = null;
     this.task = null;
     this.saveFailed = false;

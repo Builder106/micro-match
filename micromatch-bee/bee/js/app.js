@@ -3,7 +3,7 @@ import { Bench } from "./bench.js";
 import { KINDS, VERDICTS, findContacts, join, reviewPiece } from "./job.js";
 import { readHash } from "./links.js";
 import { patchImage } from "./quilt.js";
-import { FRESH_GUIDE } from "./samples.js";
+import { FRESH_GUIDE, SAMPLE_NOTE } from "./samples.js";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -133,7 +133,7 @@ class Page {
   drawJobList(hidden) {
     const jobs = Object.values(this.bench.jobs);
     $(".jobs").hidden = hidden;
-    $("#job-list").replaceChildren(...jobs.map((job) => el("option", { value: job.id, selected: job.id === this.bench.current }, `${job.title}${job.sample ? " (sample)" : ""}`)));
+    $("#job-list").replaceChildren(...jobs.map((job) => el("option", { value: job.id, selected: job.id === this.bench.current }, `${job.title}${job.sample ? " (example)" : ""}`)));
   }
 
   drawJob(job) {
@@ -143,7 +143,7 @@ class Page {
     const progress = job.opened
       ? `${count("sewn")} of ${plural(job.pieces.length, "piece")} approved. ${count("back") ? `${count("back")} came back for you to read.` : ""} ${count("open") ? `${count("open")} ${count("open") === 1 ? "is" : "are"} with volunteers.` : ""}`
       : `${plural(job.pieces.length, "piece")}, about ${minutes} minutes in all. Open one to change it, or share them all.`;
-    $("#job-line").textContent = `${job.sample ? "This is an example. " : ""}${progress}`;
+    $("#job-line").textContent = `${job.sample ? `${SAMPLE_NOTE} ` : ""}${progress}`;
     const actions = [];
     const next = job.pieces.find((piece) => piece.state === "back");
     if (next) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.toggle(next.id) }, `Read “${next.title}”`));
@@ -268,7 +268,7 @@ class Page {
 
   backSheet(job, piece) {
     const notes = [...reviewPiece(job, piece), ...piece.notes.map((note) => ({ ...note, message: `From the Bee: ${note.message}` }))];
-    const ask = el("input", { maxLength: 400, placeholder: "The last bus is at 8:15, not 8:45." });
+    const ask = el("input", { maxLength: 400, placeholder: "The phone number ends in 7, not 1." });
     return [
       el("p", {}, notes.length ? `${plural(notes.length, "thing")} to check, marked in red below.` : "The numbers and addresses match. Please read it once yourself before you approve it."),
       this.rows(job, piece, notes),
@@ -567,7 +567,7 @@ class Page {
         el("p", {}, "Give this file to whoever looks after your website. Visitors can then pick a piece there."),
         el("div", { class: "actions" },
           el("a", { class: "plain", href: URL.createObjectURL(file), download: "open-pieces.json" }, "Save the file"),
-          el("a", { class: "plain", href: "kit/README.md" }, "Instructions for them"))),
+          el("a", { class: "plain", href: "kit/index.html" }, "Instructions for them"))),
       el("button", { type: "button", class: "plain", onclick: () => dialog.close() }, "Close"));
     document.body.append(dialog);
     dialog.showModal();

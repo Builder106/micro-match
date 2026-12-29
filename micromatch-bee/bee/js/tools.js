@@ -8,14 +8,14 @@ const object = (properties, required = Object.keys(properties)) => ({ type: "obj
 const PIECE = text("A piece id from website_get_bench, such as p2.", 10);
 const BLOCK = text("A block id from website_read_text, such as b4.", 10);
 
-/** `bench` is the page's state. `boardLink` reads the address of the sample board. */
-export function registerTools(actions, bench, boardLink) {
+/** `bench` is the page's state. */
+export function registerTools(actions, bench) {
   actions.register({
     name: "get_bench",
-    description: "Read what is on this page now: whether an organization or a volunteer is using it, the job, its pieces with minutes and state, the word list and what the page's own checks found. On a volunteer's page it also has their text and what they wrote so far. Has the link to the sample organization's board. Call it before answering about the job or a piece, and again in each turn that needs it.",
+    description: "Read what is on this page now: whether an organization or a volunteer is using it, the job, its pieces with minutes and state, the word list and what the page's own checks found. On a volunteer's page it also has their text and what they wrote so far. Call it before answering about the job or a piece, and again in each turn that needs it.",
     effect: "read",
     inputSchema: object({}),
-    execute: () => ({ ...bench.getBench(), board: { organization: "The Welcome Table (a sample)", link: boardLink() } }),
+    execute: () => bench.getBench(),
   });
 
   actions.register({

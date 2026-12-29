@@ -1,0 +1,13 @@
+/* The kit's own page. The rules for open-pieces are an example of a site styling the list. */
+body.kit { display: block; }
+.kit main { max-width: 62rem; margin: 0 auto; padding-top: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.kit h1 { font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); max-width: 18ch; }
+.kit :is(.sheet, .steps) { grid-template-columns: minmax(0, 1fr); }
+.kit .steps { display: grid; gap: .9rem; }
+.kit pre { margin: .6rem 0 0; padding: .9rem 1rem; background: var(--mist); border-radius: var(--radius); overflow-x: auto; font-size: .92rem; }
+
+open-pieces { display: block; }
+open-pieces ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--gap); }
+open-pieces a { display: grid; align-content: start; gap: .35rem; height: 100%; padding: 1.2rem; background: #fff; border-radius: var(--radius); text-decoration: none; }
+open-pieces a:hover { background: var(--ink); color: #fff; }
+open-pieces b { font: 700 1.25rem/1.15 Bricolage, system-ui, sans-serif; }

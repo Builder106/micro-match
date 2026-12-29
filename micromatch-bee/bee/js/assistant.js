@@ -1,28 +1,10 @@
 // Starts the browser runtime in the page's assistant section and keeps the panel plain: one way
-// to connect, a chat, and a few things to ask. Both sample sites use a copy.
+// to connect, a chat, and a few things to ask.
 
 const $ = (selector) => document.querySelector(selector);
 
 function focusChat() {
   if (!document.activeElement || document.activeElement === document.body) $("#ns-input")?.focus();
-}
-
-/** The card that asks about contacting another site: say it plainly and move focus to it. */
-function showConsentCard(info) {
-  const card = [...document.querySelectorAll("#ns-msgs .ns-consent")].at(-1);
-  const title = card?.querySelector(".ns-consent-title");
-  if (!title) return;
-  title.textContent = `Ask ${info.peerLabel} for you?`;
-  const where = card.querySelector(".ns-consent-sub");
-  if (where && !("workings" in document.body.dataset)) where.textContent = `This sends your question to ${info.peerOrigin}.`;
-  const labels = { allow: "Yes, ask", always: "Always ask them", decline: "No" };
-  for (const button of card.querySelectorAll("button[data-d]")) button.textContent = labels[button.dataset.d] ?? button.textContent;
-  card.setAttribute("role", "group");
-  card.setAttribute("aria-label", title.textContent);
-  const active = document.activeElement;
-  if (active && active !== document.body && !active.closest("#agent-app")) return;
-  title.tabIndex = -1;
-  title.focus();
 }
 
 /** The runtime names its agents and tools while it works. Visitors see one plain line instead. */
@@ -100,14 +82,6 @@ export async function startAssistant({ base, greeting, needsKeyText, ideas = () 
       const yes = review ? await review(items, askInRuntime) : await askInRuntime(items);
       focusChat();
       return yes;
-    };
-    const askConsent = engine.onConsent;
-    engine.onConsent = async (info) => {
-      const answer = askConsent(info);
-      showConsentCard(info);
-      const decision = await answer;
-      focusChat();
-      return decision;
     };
     const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
     if (needsKey) {

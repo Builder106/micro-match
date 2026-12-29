@@ -1,4 +1,4 @@
-/* The assistant panel. Both sample sites use a copy. The technical parts of the runtime stay
+/* The assistant panel. The technical parts of the runtime stay
    hidden until someone turns on "Show what the AI is doing" (data-workings on the body). */
 #agent-app { min-width: 0; }
 #agent-app input, #agent-app textarea, #agent-app select { border-width: 1px; }
@@ -34,10 +34,3 @@
 body:not([data-workings]) :is(.workings, .ns-chat > details:first-child, #ns-in-use, .ns-openrouter-key, .ns-otari-key, #ns-profile-hint) { display: none; }
 body:not([data-workings]) .ns-settings-body > :is(label:has(#ns-profile), .ns-hint) { display: none; }
 body:not([data-workings]) :is(.ns-key-help > :is(strong, a, strong + p, .ns-hint), .ns-or, #ns-connect-openrouter) { display: none; }
-
-/* The card that asks before another site is contacted */
-#agent-app .ns-consent { background: #fffbeb; }
-#agent-app .ns-consent-title:focus { outline: none; }
-#agent-app .ns-consent-actions { flex-wrap: wrap; }
-#agent-app .ns-consent-actions button { white-space: nowrap; }
-#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }

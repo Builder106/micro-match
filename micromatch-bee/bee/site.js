@@ -12,7 +12,7 @@ function ideas() {
   return [
     ...(back ? [`Check “${back.title}” for me`] : []),
     ...(job.opened ? ["What still needs doing?"] : ["Group the pieces better", "Suggest words to keep the same"]),
-    "Does the Welcome Table need volunteers?",
+    "How many volunteers would 3,000 words need?",
   ];
 }
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as Job from "../bee/js/job.js";
 import { linkFor, readHash, unpack } from "../bee/js/links.js";
-import { FRESH_GUIDE, guideJob, placesJob } from "../bee/js/samples.js";
+import { FRESH_GUIDE, guideJob } from "../bee/js/samples.js";
 
 const make = (input = {}) => {
   const made = Job.createJob({ title: "Flyer", kind: "translate", language: "Spanish", text: "Hello\n\nOne two three four five six seven eight.\n\nCome at 5:30 to see example.org today.", ...input });
@@ -75,9 +75,9 @@ test("a volunteer's link holds only their piece and survives the round trip", as
   const { name, data } = await readHash(new URL(link).hash);
   assert.equal(name, "piece");
   const { task } = Job.readPieceLink(data);
-  assert.deepEqual(task.blocks.map((block) => block.id), ["b5", "b6"]);
-  assert.deepEqual(task.words.map((entry) => entry.term), ["yellow apron"]);
-  assert.ok(!JSON.stringify(data).includes("sample-guide-p4"));
+  assert.deepEqual(task.blocks.map((block) => block.id), ["b3", "b4"]);
+  assert.deepEqual(task.words.map((entry) => entry.term), ["carbon monoxide", "generator", "medical devices"]);
+  assert.ok(!JSON.stringify(data).includes("example-guide-p4"));
 });
 
 test("damaged, foreign and oversized links are refused", async () => {
@@ -93,13 +93,13 @@ test("damaged, foreign and oversized links are refused", async () => {
 
 test("a finished piece needs the right job and secret, and foreign blocks are dropped", () => {
   const job = guideJob();
-  const answers = [{ block: "b5", text: "Qué servimos" }, { block: "b1", text: "Not theirs" }];
+  const answers = [{ block: "b3", text: "Consejos para apagón" }, { block: "b1", text: "Not theirs" }];
   assert.match(Job.takeBack(job, back(job, "p3", answers, { token: "guess" })).reason, /older link/);
   assert.match(Job.takeBack(job, back(job, "p3", answers, { job: "other" })).reason, /another job/);
   assert.match(Job.takeBack(null, back(job, "p3", answers)).reason, /another job/);
   assert.match(Job.takeBack(job, back(job, "p1", answers)).reason, /already approved/);
   const taken = Job.takeBack(job, back(job, "p3", answers));
-  assert.deepEqual(taken.piece.answers.map((answer) => answer.block), ["b5"]);
+  assert.deepEqual(taken.piece.answers.map((answer) => answer.block), ["b3"]);
   assert.match(Job.sew(taken.job, "p3").reason, /1 of 2 parts/);
 });
 
@@ -114,24 +114,24 @@ test("the checks catch a changed time, a missing address, an ignored word and co
   assert.deepEqual(check(""), ["Not translated yet."]);
 });
 
-test("the sample's one planted mistake is the only thing the checks find", () => {
+test("the example's one changed number is the only thing the checks find", () => {
   const job = guideJob();
   assert.deepEqual(job.pieces.map((piece) => piece.state), ["sewn", "back", "open", "open", "back", "open"]);
   const notes = job.pieces.filter((piece) => piece.answers).flatMap((piece) => Job.reviewPiece(job, piece));
-  assert.deepEqual(notes.map((note) => note.block), ["b4"]);
-  assert.match(notes[0].message, /15/);
-  for (const piece of [...job.pieces, ...placesJob().pieces]) assert.ok(piece.minutes >= 8 && piece.minutes <= 30, `${piece.title}: ${piece.minutes}`);
+  assert.deepEqual(notes.map((note) => note.block), ["b14"]);
+  assert.equal(notes[0].message, "The original says 48. This says 72.");
+  for (const piece of job.pieces) assert.ok(piece.minutes >= 8 && piece.minutes <= 30, `${piece.title}: ${piece.minutes}`);
   assert.equal(Job.createJob(FRESH_GUIDE).ok, true);
 });
 
 test("a piece sent back gets a new secret, so its old link stops working", () => {
   const job = guideJob();
   const old = job.pieces[1].token;
-  const again = Job.sendBack(job, "p2", "Check the last bus.").job;
+  const again = Job.sendBack(job, "p2", "Check the freezer.").job;
   assert.notEqual(again.pieces[1].token, old);
-  assert.equal(Job.takeBack(again, back(job, "p2", [{ block: "b3", text: "x" }])).ok, false);
-  assert.deepEqual(Job.pieceForVolunteer(again, "p2").answers.length, 2);
-  assert.deepEqual(Job.pieceForVolunteer(again, "p2").piece.asks, ["Check the last bus."]);
+  assert.equal(Job.takeBack(again, back(job, "p2", [{ block: "b14", text: "x" }])).ok, false);
+  assert.deepEqual(Job.pieceForVolunteer(again, "p2").answers.length, 4);
+  assert.deepEqual(Job.pieceForVolunteer(again, "p2").piece.asks, ["Check the freezer."]);
 });
 
 test("joining waits for every piece, keeps the original order and names who helped", () => {
