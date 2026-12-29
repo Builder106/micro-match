@@ -1,0 +1,87 @@
+{
+  "brand": "MicroMatch Bee",
+  "networks": [
+    {
+      "name": "micromatch_bee",
+      "front_man": "bee_host",
+      "hocon": "./micromatch_bee.network.json",
+      "description": "Cut a big job into 20-minute pieces for volunteers, and check the finished pieces as they come back.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What has come back, and what needs a closer look?",
+        "Read the piece about the bus and note anything that doesn't match the original.",
+        "How many 20-minute pieces would a 3,000-word handbook make?",
+        "Sew in the piece about the nurse and the legal table.",
+        "Which pieces are waiting at the Welcome Table?",
+        "Can you email the volunteers for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8091"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "micromatch_bee",
+    "front_man": "bee_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1C1F3B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "micromatch_bee",
+        "front_man": "bee_host",
+        "aliases": [
+          "micromatch_bee",
+          "bee_host"
+        ],
+        "url": "micromatch_bee"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bench",
+      "read_text",
+      "estimate_job",
+      "start_job",
+      "lay_out_pieces",
+      "set_word_list",
+      "add_note",
+      "open_pieces",
+      "sew_piece"
+    ]
+  }
+}

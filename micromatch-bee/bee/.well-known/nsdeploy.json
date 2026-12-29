@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "micromatch_bee",
+      "front_man": "bee_host",
+      "aliases": [
+        "micromatch_bee",
+        "bee_host"
+      ],
+      "url": "micromatch_bee"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
