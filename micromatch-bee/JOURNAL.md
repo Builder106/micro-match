@@ -53,3 +53,9 @@ so the site pays now. there's one little function that holds the openrouter key 
 went with claude haiku 5.5. groq's free plan is 100 calls a day and one question can take 8. openrouter already moves between hosts for this model, so a second provider would only have added another bill to watch.
 
 the budget is small on purpose. there's a limit per visitor, and the key has its own cap.
+
+## 2026-12-29: too much going on
+
+the quilt filled the whole page. six loud patterns, two dark and white cards, two red buttons, a word list, a chat with three suggestions and a paragraph under it. pretty in a screenshot, exhausting to use.
+
+now it's a yellow half (what this is, ask the bee) and a white half (the job as a plain list). the quilt is one strip of small squares down the list. everything else waits until you ask for it.

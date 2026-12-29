@@ -123,7 +123,9 @@ class Page {
       return;
     }
     if (!job.pieces.some((piece) => piece.id === this.opened)) this.opened = null;
-    $("#quilt").dataset.open = String(Boolean(this.opened));
+    $("#job").hidden = Boolean(this.opened);
+    $("#start").textContent = job.sample ? "Start a job" : "Start another job";
+    $("#start").className = job.sample ? "main-button" : "plain";
     this.drawJob(job);
     $("#patches").replaceChildren(...job.pieces.map((piece, index) => this.patch(job, piece, index)));
     this.drawSheet(job);
@@ -132,7 +134,7 @@ class Page {
 
   drawJobList(hidden) {
     const jobs = Object.values(this.bench.jobs);
-    $(".jobs").hidden = hidden;
+    $(".jobs").hidden = hidden || jobs.length < 2;
     $("#job-list").replaceChildren(...jobs.map((job) => el("option", { value: job.id, selected: job.id === this.bench.current }, `${job.title}${job.sample ? " (example)" : ""}`)));
   }
 
@@ -141,27 +143,32 @@ class Page {
     const minutes = job.pieces.reduce((sum, piece) => sum + piece.minutes, 0);
     $("#job-title").textContent = job.title;
     const progress = job.opened
-      ? `${count("sewn")} of ${plural(job.pieces.length, "piece")} approved. ${count("back") ? `${count("back")} came back for you to read.` : ""} ${count("open") ? `${count("open")} ${count("open") === 1 ? "is" : "are"} with volunteers.` : ""}`
-      : `${plural(job.pieces.length, "piece")}, about ${minutes} minutes in all. Open one to change it, or share them all.`;
-    $("#job-line").textContent = `${job.sample ? `${SAMPLE_NOTE} ` : ""}${progress}`;
+      ? `${count("sewn")} of ${plural(job.pieces.length, "piece")} approved`
+      : `${plural(job.pieces.length, "piece")}, about ${minutes} minutes in all. Open one to change it.`;
+    $("#job-line").textContent = progress;
+    $("#job-note").textContent = SAMPLE_NOTE;
+    $("#job-note").hidden = !job.sample;
     const actions = [];
-    const next = job.pieces.find((piece) => piece.state === "back");
-    if (next) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.toggle(next.id) }, `Read “${next.title}”`));
-    if (!job.opened) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.confirmOpen() }, `Share ${plural(job.pieces.length, "piece")}`));
-    if (job.opened && count("sewn") === job.pieces.length) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.showJoined() }, "Get the finished work"));
+    if (!job.opened) actions.push(el("button", { type: "button", class: "main-button", onclick: () => this.confirmOpen() }, `Share ${plural(job.pieces.length, "piece")}`));
+    if (job.opened && count("sewn") === job.pieces.length) actions.push(el("button", { type: "button", class: "main-button", onclick: () => this.showJoined() }, "Get the finished work"));
     if (count("open")) actions.push(el("button", { type: "button", class: "plain", onclick: () => this.showBoard() }, "Share the other pieces"));
     $("#job-actions").replaceChildren(...actions);
   }
 
   patch(job, piece, index) {
     const notes = piece.state === "back" ? reviewPiece(job, piece).length + piece.notes.length : 0;
+    const status = piece.state === "draft" ? plural(piece.minutes, "minute") : `${STATES[piece.state]}${notes ? `, ${plural(notes, "thing")} to check` : ""}`;
+    return el("li", { class: "patch", "data-state": piece.state },
+      el("button", { type: "button", onclick: () => this.toggle(piece.id) },
+        this.square(piece, index),
+        el("span", { class: "label" }, el("b", {}, piece.title), " ", el("span", {}, status)),
+        piece.state === "back" ? el("span", { class: "read" }, "Read it") : null));
+  }
+
+  /** A piece's own square of the quilt: cloth once it's done, a chalk outline before that. */
+  square(piece, index) {
     const chalk = piece.state === "draft" || piece.state === "open";
-    return el("li", { class: "patch", "data-state": piece.state, style: { "--minutes": piece.minutes, "--cloth": patchImage(index, chalk), "--turn": `${[-1.1, 0.8, -0.6, 1.2][index % 4]}deg`, "view-transition-name": `patch-${piece.id}` } },
-      el("button", { type: "button", "aria-expanded": String(this.opened === piece.id), "aria-controls": "sheet", onclick: () => this.toggle(piece.id) },
-        el("span", { class: "cloth", "aria-hidden": "true" }),
-        el("span", { class: "label" },
-          el("b", {}, piece.title),
-          el("span", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${notes ? `. ${plural(notes, "thing")} to check` : piece.state === "back" ? ", ready to read" : ""}`))));
+    return el("span", { class: "cloth", "aria-hidden": "true", "data-chalk": chalk && "", style: { "--cloth": patchImage(index, chalk), "view-transition-name": `patch-${piece.id}` } });
   }
 
   toggle(id) {
@@ -191,9 +198,10 @@ class Page {
       return;
     }
     sheet.replaceChildren(
+      el("button", { type: "button", class: "plain back", onclick: () => this.close() }, "Back to all pieces"),
       el("div", { class: "sheet-head" },
-        el("div", {}, el("h2", { id: "sheet-title" }, piece.title), el("p", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${piece.by ? `${piece.state === "back" ? " from" : ", done by"} ${piece.by}` : ""}.`)),
-        el("button", { type: "button", class: "plain", onclick: () => this.close() }, "Close")),
+        this.square(piece, job.pieces.indexOf(piece)),
+        el("div", {}, el("h2", { id: "sheet-title" }, piece.title), el("p", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${piece.by ? `${piece.state === "back" ? " from" : ", done by"} ${piece.by}` : ""}.`))),
       ...(piece.state === "draft" ? this.draftSheet(job, piece) : []),
       ...(piece.state === "open" ? this.openSheet(job, piece) : []),
       ...(piece.state === "back" ? this.backSheet(job, piece) : []),
@@ -272,7 +280,7 @@ class Page {
     return [
       el("p", {}, notes.length ? `${plural(notes.length, "thing")} to check, marked in red below.` : "The numbers and addresses match. Please read it once yourself before you approve it."),
       this.rows(job, piece, notes),
-      el("div", { class: "actions" }, el("button", { type: "button", class: "patch-button", onclick: () => this.confirmSew(piece.id) }, "Approve it")),
+      el("div", { class: "actions" }, el("button", { type: "button", class: "main-button", onclick: () => this.confirmSew(piece.id) }, "Approve it")),
       el("form", { class: "ask", onsubmit: (event) => {
         event.preventDefault();
         const result = this.bench.sendBack(piece.id, ask.value);
@@ -302,14 +310,14 @@ class Page {
 
   drawWords(job) {
     const section = $("#words");
-    section.hidden = job.kind !== "translate" || Boolean(this.opened) || (job.opened && !job.words.length);
+    section.hidden = job.kind !== "translate" || (job.opened && !job.words.length);
     const words = JSON.stringify([job.id, job.opened, job.words]);
     if (section.hidden || words === this.wordsShown) return;
     this.wordsShown = words;
     const body = job.opened
       ? el("dl", {}, job.words.map((entry) => el("div", {}, el("dt", {}, entry.term), el("dd", {}, entry.use))))
       : this.wordEditor(job);
-    section.replaceChildren(el("h2", { id: "words-title" }, "Words to keep the same"), el("p", {}, job.opened ? "Each volunteer sees the ones in their piece." : "If a word should always be written one way, put it here and every volunteer will see it."), body);
+    $("#words-body").replaceChildren(el("p", {}, job.opened ? "Each volunteer sees the ones in their piece." : "If a word should always be written one way, put it here and every volunteer will see it."), body);
   }
 
   wordEditor(job) {
@@ -344,12 +352,13 @@ class Page {
     const name = el("input", { value: task.by, maxLength: 80, autocomplete: "name", oninput: (event) => this.bench.signTask(event.target.value) });
     this.taskRows = new Map();
     $("#volunteer").replaceChildren(
-      el("section", { class: "task-head", style: { "--cloth": patchImage(Number(piece.id.slice(1)) - 1, false) } },
-        el("div", {},
-          el("h1", {}, piece.title),
-          el("p", {}, `About ${plural(piece.minutes, "minute")} for ${job.org || "the person who sent you this"}. It is one piece of “${job.title}”.`),
-          el("p", {}, how))),
-      el("section", { class: "sheet" },
+      el("section", { class: "intro" },
+        el("span", { class: "cloth", "aria-hidden": "true", style: { "--cloth": patchImage(Number(piece.id.slice(1)) - 1, false) } }),
+        el("h1", {}, piece.title),
+        el("p", {}, `About ${plural(piece.minutes, "minute")} for ${job.org || "the person who sent you this"}. It is one piece of “${job.title}”.`),
+        el("p", {}, how),
+        job.sample ? el("button", { type: "button", class: "plain", onclick: () => this.leaveTask() }, "Back to the organization’s page") : null),
+      el("section", { class: "work sheet" },
         piece.asks?.length ? el("p", { class: "note" }, `Still to do: ${piece.asks[0]}`) : null,
         piece.note ? el("p", { class: "from-org" }, piece.note) : null,
         words.length ? el("div", { class: "words" }, el("h2", {}, "Words to keep the same"), el("dl", {}, words.map((entry) => el("div", {}, el("dt", {}, entry.term), el("dd", {}, entry.use))))) : null,
@@ -359,10 +368,9 @@ class Page {
           this.finishTask();
         } },
         el("label", {}, "Your name, if you’d like to be thanked ", name),
-        el("button", { type: "submit", class: "patch-button" }, "I’m finished"),
+        el("button", { type: "submit", class: "main-button" }, "I’m finished"),
         el("p", { class: "error", id: "task-error", role: "alert", hidden: true })),
         el("div", { id: "task-done", tabIndex: -1 })),
-      ...(job.sample ? [el("button", { type: "button", class: "plain", onclick: () => this.leaveTask() }, "Back to the organization’s page")] : []),
     );
     this.drawTaskNotes(false);
   }
@@ -418,8 +426,8 @@ class Page {
       el("h2", {}, "Thank you! Now send it back."),
       el("p", {}, byEmail ? `Email it to ${to}, or copy the message and send it another way.` : `Copy this message and send it to ${to || "the person who asked you"}.`),
       el("div", { class: "actions" },
-        ...(byEmail ? [el("a", { class: "patch-button", href: mailto(to, `Finished: ${task.piece.title}`, message) }, "Email it back")] : []),
-        this.copyButton(() => message, "Copy the message", byEmail ? "plain" : "patch-button"),
+        ...(byEmail ? [el("a", { class: "main-button", href: mailto(to, `Finished: ${task.piece.title}`, message) }, "Email it back")] : []),
+        this.copyButton(() => message, "Copy the message", byEmail ? "plain" : "main-button"),
         ...(task.job.sample ? [el("a", { class: "plain", href: link, id: "bring-back" }, "See it arrive")] : [])));
     $("#task-done").focus();
   }
@@ -490,7 +498,7 @@ class Page {
       el("p", {}, sentence),
       el("dl", {}, Object.entries(details).map(([term, value]) => el("div", {}, el("dt", {}, term), el("dd", {}, value)))),
       el("div", { class: "actions" },
-        el("button", { type: "button", class: "patch-button", onclick: () => dialog.close("confirm") }, confirm),
+        el("button", { type: "button", class: "main-button", onclick: () => dialog.close("confirm") }, confirm),
         el("button", { type: "button", class: "plain", onclick: () => dialog.close("decline") }, decline)));
       document.body.append(dialog);
       dialog.showModal();
@@ -586,7 +594,7 @@ class Page {
     dialog.showModal();
   }
 
-  copyButton(read, label, look = "patch-button") {
+  copyButton(read, label, look = "main-button") {
     const button = el("button", { type: "button", class: look, onclick: async () => {
       try {
         await navigator.clipboard.writeText(read());

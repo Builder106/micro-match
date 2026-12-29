@@ -3,10 +3,11 @@
 ## MicroMatch Bee
 
 - Idea: a big job is a quilt that several people sew.
-- Structure: the page is the quilt on a table. There are no stacked sections. Opening a patch draws the quilt in and unfolds a white sheet with the text.
-- Unit: one patch is one piece of work. Its width follows its minutes.
-- States: chalk outline (drafted), pinned (out with someone), loose and slightly crooked (back), flat with a running stitch (approved). Each state is also written in words on the label.
-- Motion: things settle like cloth. Loose patches keep a slow shadow. The button itself stays still, so it is easy to click.
+- Structure: two halves. Yellow says what this is and holds the Bee. White holds the job. Opening a piece replaces the list.
+- One thing at a time: each half has at most one red button. The word list, the conversation and most suggestions stay closed until someone asks for them.
+- Unit: one square is one piece of work. The squares run down the list as one strip of quilt.
+- States: a chalk outline until the work is done, then cloth. Each state is also written in words.
+- Motion: opening a piece carries its square to the top of the page. Nothing moves while you read.
 - Colors: weld yellow `#F4BE4F`, indigo ink `#1C1F3B`, madder `#E8484F`, white. Taken from MicroMatch.
 - Type: Bricolage Grotesque for headings, Host Grotesk for text.
 - The patterns are real quilt blocks from MicroMatch (`bee/js/quilt.js`).

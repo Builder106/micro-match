@@ -1,4 +1,4 @@
-/* The table at a quilting bee: weld-yellow cloth, indigo thread, white sheets for reading. */
+/* Two halves: weld-yellow for what this is and the Bee, white for the job. */
 @font-face { font-family: Bricolage; src: url("fonts/bricolage-200_800-normal.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
 @font-face { font-family: Host; src: url("fonts/host-300_800-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
 
@@ -14,7 +14,7 @@
   --cloth-white: #FFFFFF;
   --mist: #EEF1F7;
   --gap: clamp(.5rem, .4rem + .4vw, .75rem);
-  --gutter: clamp(1rem, .5rem + 1.6vw, 2rem);
+  --gutter: clamp(1.25rem, .2rem + 3.6vw, 4rem);
   --radius: 3px;
   --settle: cubic-bezier(.16, 1, .3, 1);
 }
@@ -25,7 +25,7 @@
 html { scroll-padding-top: 1rem; }
 body { margin: 0; background: var(--weld); color: var(--ink); font: 400 1.0625rem/1.5 Host, system-ui, sans-serif; accent-color: var(--ink); }
 h1, h2, .tag { font-family: Bricolage, system-ui, sans-serif; font-weight: 760; letter-spacing: -.03em; line-height: 1; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.5rem, 1.7rem + 2.5vw, 4.1rem); line-height: .94; letter-spacing: -.045em; }
+h1 { font-size: clamp(2.5rem, 1.5rem + 2.3vw, 3.9rem); line-height: .96; letter-spacing: -.045em; }
 h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
 p { margin: 0; text-wrap: pretty; }
 a { color: inherit; text-decoration: underline dashed; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
@@ -36,17 +36,21 @@ main:focus, [tabindex="-1"]:focus { outline: none; }
 .skip { position: absolute; left: var(--gutter); top: -4rem; z-index: 5; background: var(--ink); color: #fff; padding: .6rem 1rem; }
 .skip:focus { top: .5rem; }
 
-/* Layout: the table on the left, the assistant beside it. */
-body { display: grid; grid-template-columns: minmax(0, 1fr) clamp(21rem, 27vw, 27rem); grid-template-rows: auto 1fr; min-height: 100dvh; }
-.top { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding: 1rem var(--gutter); }
-main { grid-column: 1; padding: 0 var(--gutter) 3rem; min-width: 0; }
-.assistant { grid-column: 2; grid-row: 1 / span 2; }
+/* Layout: yellow on the left, the work on the right. */
+body { display: grid; grid-template-columns: clamp(23rem, 38vw, 35rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr; min-height: 100dvh; background: linear-gradient(90deg, var(--weld) clamp(23rem, 38vw, 35rem), #fff 0); }
+main, #bench, #volunteer { display: contents; }
+.top { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+.top > * { margin-inline: var(--gutter); }
+.intro { grid-column: 1; grid-row: 2; padding: clamp(1.5rem, 7vh, 5rem) var(--gutter) 2.5rem; display: grid; gap: 1.4rem; justify-items: start; }
+.intro p { font-size: 1.15rem; max-width: 27rem; }
+.assistant { grid-column: 1; grid-row: 3; }
+.work { grid-column: 2; grid-row: 2 / span 2; padding: clamp(1.5rem, 7vh, 5rem) var(--gutter) 4rem; min-width: 0; }
 
 .tag { display: inline-flex; align-items: center; gap: .6rem; font-size: 1.3rem; text-decoration: none; }
 .tag svg { width: 1.7rem; }
-.top nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; }
+.top { padding-block: 1.4rem; }
+.top nav { justify-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; }
 .jobs { font-size: .95rem; }
-.to-assistant { display: none; }
 
 /* Controls */
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -58,60 +62,35 @@ label > input, label > select, label > textarea { font-weight: 400; margin-top: 
 .jobs select { width: auto; max-width: 17rem; padding: .3rem .5rem; margin: 0 0 0 .35rem; background: transparent; border-color: var(--ink); text-overflow: ellipsis; }
 .plain { background: none; border: 0; padding: .4rem 0; cursor: pointer; font-weight: 600; text-decoration: underline dashed; text-underline-offset: .25em; text-decoration-thickness: 1.5px; }
 .plain:hover { text-decoration-style: solid; }
-.patch-button { position: relative; text-decoration: none; padding: .8rem 1.35rem; background: var(--madder); color: #000; font-weight: 700; border: 0; border-radius: var(--radius); cursor: pointer; transition: translate .35s var(--settle), rotate .35s var(--settle), box-shadow .35s var(--settle); }
-.patch-button::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed rgb(0 0 0 / .55); border-radius: 1px; pointer-events: none; }
-.patch-button:hover { translate: 0 -2px; rotate: -.7deg; box-shadow: 0 6px 0 rgb(28 31 59 / .25); }
-.patch-button:active { translate: 0; rotate: 0deg; box-shadow: none; }
+.main-button { display: inline-block; text-decoration: none; padding: .75rem 1.35rem; background: var(--madder); color: #000; font-weight: 700; border: 0; border-radius: var(--radius); cursor: pointer; transition: translate .35s var(--settle), box-shadow .35s var(--settle); }
+.main-button:hover { translate: 0 -2px; box-shadow: 0 4px 0 var(--ink); }
+.main-button:active { translate: 0; box-shadow: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
 .actions input { flex: 1 1 14rem; width: auto; text-overflow: ellipsis; }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
 .error, .note { color: var(--madder-ink); font-weight: 600; }
 .fine { font-size: .9rem; color: var(--soft); }
-.notice { background: var(--ink); color: #fff; padding: .8rem 1.1rem; margin-bottom: var(--gap); border-radius: var(--radius); }
+.notice { background: var(--ink); color: #fff; padding: .8rem 1.1rem; margin-bottom: 1.75rem; border-radius: var(--radius); }
 
-/* The quilt */
-.quilt { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: var(--gap); }
-.title-block, .job-block { position: relative; padding: clamp(1.4rem, 1rem + 1.6vw, 2.6rem); border-radius: var(--radius); display: grid; align-content: space-between; gap: 1.3rem; justify-items: start; }
-.title-block { background: var(--ink); color: #fff; }
-.title-block p { max-width: 34rem; font-size: 1.15rem; }
-.title-block::after, .job-block::after { content: ""; position: absolute; inset: 8px; border: 2px dashed; border-radius: 1px; pointer-events: none; opacity: .5; }
-.job-block { background: #fff; align-content: start; }
-.job-block .actions { align-self: end; margin-top: auto; }
-.patches { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--gap); list-style: none; margin: 0; padding: 0; }
-.patch { flex: var(--minutes) 1 calc(var(--minutes) * .62rem + 6.5rem); min-width: 0; }
-.patch button { position: relative; display: grid; width: 100%; height: clamp(13rem, 11rem + 6vw, 17.5rem); padding: 0; border: 0; border-radius: var(--radius); cursor: pointer; text-align: left; align-items: end; background: var(--weld-deep); overflow: hidden; transition: translate .5s var(--settle), rotate .5s var(--settle), box-shadow .5s var(--settle), height .5s var(--settle); }
-.cloth { position: absolute; inset: 0; background: var(--cloth); background-size: auto clamp(5.5rem, 4.6rem + 2.6vw, 7.4rem); background-repeat: round; }
-.label { position: relative; margin: .55rem; padding: .65rem .8rem .7rem; background: #fff; border-radius: 2px; display: grid; gap: .2rem; }
-.label b { font-family: Bricolage, system-ui, sans-serif; font-size: 1.2rem; line-height: 1.08; letter-spacing: -.02em; }
-.label span { font-size: .92rem; line-height: 1.3; color: var(--soft); }
+/* The job: a list, with each piece's quilt square down its edge. */
+#job { display: grid; gap: 1.5rem; max-width: 40rem; }
+#job-line { margin-top: -1rem; color: var(--soft); }
+.patches { list-style: none; margin: 0; padding: 0; display: grid; }
+.patch button { display: flex; align-items: center; gap: 1.25rem; width: 100%; padding: 0 1rem 0 0; background: none; border: 0; cursor: pointer; text-align: left; transition: background-color .25s; }
+.patch button:hover { background: var(--mist); }
+.cloth { flex: none; display: block; width: 5rem; aspect-ratio: 1; background: var(--cloth) 0 0 / 100% 100%; transition: translate .5s var(--settle); }
+.cloth[data-chalk] { background-color: #FCEBC2; }
+.patch button:hover .cloth { translate: 5px 0; }
+.label { flex: 1; display: grid; gap: .1rem; min-width: 0; }
+.label b { font-size: 1.12rem; font-weight: 650; line-height: 1.25; }
+.label span { color: var(--soft); font-size: .97rem; }
+.read { font-weight: 650; text-decoration: underline; text-underline-offset: .25em; white-space: nowrap; }
 
-/* Chalked: only drawn on the table. Pinned: held at the corner while someone works on it. */
-.patch[data-state=draft] button { background: transparent; box-shadow: inset 0 0 0 2px rgb(28 31 59 / .5); }
-.patch[data-state=open] button { background: #F9D88F; }
-.patch[data-state=open] button::before { content: ""; position: absolute; z-index: 1; right: .8rem; top: .7rem; width: 2.6rem; aspect-ratio: 1; background: url("img/pin.svg") center / contain no-repeat; }
-/* Back: laid on the quilt, not sewn, so it sits crooked and casts a shadow. */
-.patch[data-state=back] button { rotate: var(--turn); box-shadow: 0 10px 0 -3px rgb(28 31 59 / .28), 0 0 0 3px #fff; animation: breathe 5s ease-in-out infinite alternate; }
-@keyframes breathe { to { box-shadow: 0 17px 0 -5px rgb(28 31 59 / .2), 0 0 0 3px #fff; } }
-/* Sewn: flat, with a running stitch round the edge. */
-.patch[data-state=sewn] button::after { content: ""; position: absolute; inset: 5px; border: 2.5px dashed var(--ink); outline: 5px solid #fff; border-radius: 1px; pointer-events: none; }
-.patch button:hover { translate: 0 -5px; rotate: calc(var(--turn) * -.7); box-shadow: 0 12px 0 -3px rgb(28 31 59 / .3); }
-.patch button:active { translate: 0; }
-.patch button[aria-expanded=true] { outline: 4px solid var(--ink); outline-offset: 2px; }
-
-/* With a piece unfolded, the quilt draws in so the text has the room. */
-.quilt[data-open=true] { grid-template-columns: 1fr; }
-.quilt[data-open=true] .title-block, .quilt[data-open=true] .job-block { display: none; }
-.quilt[data-open=true] .patch { flex-basis: 8rem; }
-.quilt[data-open=true] .patch button { height: 7rem; }
-.quilt[data-open=true] .label { margin: .3rem; padding: .35rem .5rem; }
-.quilt[data-open=true] .label b { font-size: .95rem; }
-.quilt[data-open=true] .label span { display: none; }
-
-/* Sheets of white cloth for reading and writing */
-.sheet { margin-top: var(--gap); background: #fff; border-radius: var(--radius); padding: clamp(1.2rem, .8rem + 1.8vw, 2.5rem); display: grid; gap: 1.3rem; }
-.sheet-head { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+/* One piece, open for reading or writing */
+.sheet { display: grid; gap: 1.5rem; align-content: start; }
+.sheet > .back { justify-self: start; }
+.sheet-head { display: flex; align-items: center; gap: 1.25rem; }
 .sheet-head > div { display: grid; gap: .45rem; }
-.sheet-head .plain { white-space: nowrap; }
 .rows { list-style: none; margin: 0; padding: 0; display: grid; }
 .rows > li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem clamp(1.2rem, 3vw, 2.6rem); padding: 1.1rem 0; border-top: 1.5px dashed var(--line); }
 .rows > li > div { display: grid; gap: .6rem; align-content: start; }
@@ -123,6 +102,8 @@ label > input, label > select, label > textarea { font-weight: 400; margin-top: 
 .notes { display: grid; gap: .4rem; }
 .ask { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; border-top: 1.5px dashed var(--line); padding-top: 1.2rem; }
 .ask label { flex: 1 1 18rem; }
+.words summary { font-weight: 600; width: fit-content; }
+#words-body { display: grid; gap: 1rem; margin-top: 1rem; }
 .words dl { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
 .words dl > div { display: flex; flex-wrap: wrap; gap: 0 .5rem; background: var(--mist); padding: .4rem .7rem; border-radius: var(--radius); }
 .words dt { color: var(--soft); }
@@ -139,15 +120,12 @@ div.words { display: grid; gap: .8rem; }
 div.words h2 { font-size: 1.3rem; }
 
 /* The volunteer's side */
-.task-head { background: var(--cloth) 0 0 / 8.5rem round, var(--ink); border-radius: var(--radius); padding: clamp(1rem, 4vw, 3.5rem); }
-.task-head > div { background: #fff; padding: clamp(1.3rem, 1rem + 2vw, 2.6rem); max-width: 44rem; display: grid; gap: .9rem; border-radius: 2px; }
 .from-org { font-size: 1.2rem; line-height: 1.4; max-width: 46rem; }
 .verdicts { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
 .verdicts label { font-weight: 500; }
 .finish { display: grid; gap: 1rem; justify-items: start; border-top: 1.5px dashed var(--line); padding-top: 1.4rem; }
 .finish label { width: min(100%, 26rem); }
 #task-done:not(:empty) { display: grid; gap: .9rem; background: var(--mist); padding: 1.4rem; border-radius: var(--radius); }
-#volunteer > .plain { margin-top: 1rem; }
 
 /* Dialogs */
 dialog { width: min(46rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 0; border-radius: var(--radius); padding: clamp(1.3rem, 1rem + 1.8vw, 2.6rem); color: var(--ink); background: #fff; box-shadow: 0 0 0 6px var(--ink); }
@@ -170,39 +148,33 @@ dialog dt { font-weight: 700; }
 dialog dd { margin: 0; }
 
 /* The assistant */
-.assistant > *, #agent-app > * { flex: none; }
-.assistant { position: sticky; top: 0; height: 100dvh; overflow: auto; background: #fff; padding: 1.2rem; display: flex; flex-direction: column; gap: .7rem; }
-.assistant > p { font-size: .95rem; }
+.assistant { padding: 0 var(--gutter) 3rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.assistant h2 { font-size: 1.3rem; }
+.assistant .fine { color: var(--ink); max-width: 27rem; }
 #agent-app {
   --ns-font: Host, system-ui, sans-serif;
-  --ns-bg: #ffffff;
+  --ns-bg: transparent;
   --ns-fg: #1C1F3B;
   --ns-primary: #1C1F3B;
   --ns-accent: #A8232D;
-  --ns-border: #C9CDDD;
+  --ns-border: #1C1F3B;
   --ns-panelbg: #ffffff;
-  --ns-msgbg: #EEF1F7;
-  --ns-muted: #4C5070;
-  flex: 1 0 auto; display: flex; flex-direction: column; gap: .6rem;
+  --ns-msgbg: #ffffff;
+  --ns-muted: #1C1F3B;
+  display: flex; flex-direction: column; gap: .6rem;
 }
-#agent-app [data-ns-slot=chat] { flex: 1 0 30rem; height: 30rem; }
 #agent-app button { margin: 0; }
 
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--settle); }
 
-@media (max-width: 1080px) {
-  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
-  .assistant { grid-column: 1; grid-row: auto; position: static; height: auto; padding: 1.5rem var(--gutter); }
-  #agent-app [data-ns-slot=chat] { height: 34rem; flex: none; }
-  .to-assistant { display: inline-block; }
+@media (max-width: 900px) {
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; background: #fff; }
+  .top, .intro, .assistant { background: var(--weld); }
+  .top { display: flex; justify-content: space-between; padding-block: 1rem; }
+  .intro, .work, .assistant { grid-column: 1; grid-row: auto; padding-block: 1.5rem 2.25rem; }
 }
 @media (max-width: 700px) {
-  .quilt { grid-template-columns: 1fr; }
-  .patch { flex-basis: 100%; }
-  .patch button { height: 10.5rem; }
-  .quilt[data-open=true] .patches { flex-wrap: nowrap; overflow-x: auto; padding: 6px; }
-  .quilt[data-open=true] .patch { flex: 0 0 9rem; }
   .rows > li { grid-template-columns: 1fr; }
-  .top nav { width: 100%; }
-  .jobs { width: 100%; }
+  .cloth { width: 4.5rem; }
+  .patch button { gap: 1rem; padding-right: .25rem; }
 }

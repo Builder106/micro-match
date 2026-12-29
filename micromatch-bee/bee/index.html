@@ -25,31 +25,28 @@
       <label class="jobs" hidden>Your jobs <select id="job-list"></select></label>
       <button type="button" class="plain" id="undo" hidden>Undo</button>
       <button type="button" class="plain" data-open="how">How it works</button>
-      <a class="plain to-assistant" href="#assistant">Ask the Bee</a>
     </nav>
   </header>
 
   <main id="table" tabindex="-1">
-    <p id="notice" class="notice" role="status" hidden></p>
-
     <div id="bench">
-      <section class="quilt" id="quilt" aria-labelledby="bench-title">
-        <div class="title-block">
-          <h1 id="bench-title">Big jobs, cut into <span class="whole">20-minute</span> pieces</h1>
-          <p>Have something to translate, or a list of places to phone? Split it up, share it with volunteers and get one finished job back.</p>
-          <div class="actions">
-            <button type="button" class="patch-button" data-open="new-job">Start a job</button>
-          </div>
-        </div>
-        <div class="job-block">
+      <section class="intro" aria-labelledby="bench-title">
+        <h1 id="bench-title">Big jobs, cut into <span class="whole">20-minute</span> pieces</h1>
+        <p>Share out a translation or a list of phone calls, and get one finished job back.</p>
+        <button type="button" class="main-button" id="start" data-open="new-job">Start a job</button>
+      </section>
+      <div class="work">
+        <p id="notice" class="notice" role="status" hidden></p>
+        <section id="job" aria-labelledby="job-title">
           <h2 id="job-title"></h2>
           <p id="job-line"></p>
+          <ol class="patches" id="patches" aria-label="The pieces"></ol>
           <div class="actions" id="job-actions"></div>
-        </div>
-        <ol class="patches" id="patches" aria-label="The pieces"></ol>
-      </section>
-      <section class="sheet" id="sheet" aria-labelledby="sheet-title" tabindex="-1" hidden></section>
-      <section class="sheet words" id="words" aria-labelledby="words-title" hidden></section>
+          <details class="words" id="words" hidden><summary>Words to keep the same</summary><div id="words-body"></div></details>
+          <p class="fine" id="job-note" hidden></p>
+        </section>
+        <section class="sheet" id="sheet" aria-labelledby="sheet-title" tabindex="-1" hidden></section>
+      </div>
     </div>
 
     <div id="volunteer" hidden></div>
@@ -65,7 +62,7 @@
       <div data-ns-slot="settings" hidden></div>
       <div data-ns-slot="agents" class="workings"></div>
     </div>
-    <p class="fine">When you ask the Bee something, your message and this job’s text go to an AI, Claude, through a service called OpenRouter. We ask them not to keep a copy. The Bee can suggest and check. Only you can share or approve.</p>
+    <p class="fine">Your question and this job’s text go to Claude, an AI, through OpenRouter.</p>
   </aside>
 
   <dialog id="new-job" aria-labelledby="new-job-title">
@@ -90,7 +87,7 @@
       </details>
       <p class="error" id="form-error" role="alert" hidden></p>
       <div class="actions">
-        <button type="submit" class="patch-button">Split it up</button>
+        <button type="submit" class="main-button">Split it up</button>
         <button type="button" class="plain" id="use-sample">Try it with an example</button>
         <button type="button" class="plain" data-close>Close</button>
       </div>
@@ -106,10 +103,11 @@
       <li><b>Read what comes back.</b> Times, numbers and addresses are compared with your original, and anything that differs is pointed out.</li>
       <li><b>Approve it.</b> When every piece is approved, you get the whole thing back in one.</li>
     </ol>
+    <p>You can ask the Bee to split a job or check a piece. It can only suggest, and you decide what to share or approve. We ask Claude and OpenRouter not to keep a copy of what you send.</p>
     <p>It’s named after quilting bees, where neighbors each sewed part of one big quilt. Need volunteers? <a href="https://micromatch.app/">MicroMatch</a> helps you find them.</p>
     <p>The example is Ready.gov’s <a href="https://www.ready.gov/power-outages">power outage guide</a> and its official Spanish version. One number was changed to show how a mistake gets caught. The volunteers aren’t real, and Ready.gov has no part in this site.</p>
     <label class="switch"><input type="checkbox" id="show-workings"> Show what the AI is doing behind the scenes</label>
-    <button type="button" class="patch-button" data-close>Close</button>
+    <button type="button" class="main-button" data-close>Close</button>
   </dialog>
   <noscript><p class="notice">MicroMatch Bee needs JavaScript to run.</p></noscript>
 </body>

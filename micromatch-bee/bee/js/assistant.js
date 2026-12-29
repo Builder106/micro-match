@@ -16,6 +16,7 @@ function plainError(text) {
 /** The runtime names its agents and tools while it works. Visitors see one plain line instead. */
 function plainProgress(messages) {
   new MutationObserver(() => {
+    $("#agent-app").toggleAttribute("data-talking", messages.childElementCount > 1);
     if ("workings" in document.body.dataset) return;
     const line = messages.querySelector(".ns-turn-status-text");
     if (line && line.textContent !== "Working on it…") line.textContent = "Working on it…";
