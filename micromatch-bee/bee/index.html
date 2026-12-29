@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MicroMatch Bee: cut a big job into 20-minute pieces</title>
+  <meta name="description" content="Paste a document to translate or a contact list to check. MicroMatch Bee cuts it into pieces volunteers can finish in about 20 minutes, then helps you put the work back together.">
+  <meta name="theme-color" content="#F4BE4F">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="preload" href="fonts/bricolage-200_800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#table">Skip to the job</a>
+  <header class="top">
+    <a class="tag" href="./" aria-label="MicroMatch Bee, home">
+      <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M0 36V0h11l9 15v18l-9-15v18z" fill="#E8484F"/><path d="M40 36V0H29l-9 15v18l9-15v18z" fill="currentColor"/></svg>
+      <span>MicroMatch Bee</span>
+    </a>
+    <nav aria-label="Page">
+      <label class="jobs" hidden>Your jobs <select id="job-list"></select></label>
+      <button type="button" class="plain" id="undo" hidden>Undo</button>
+      <button type="button" class="plain" data-open="how">How it works</button>
+      <a class="plain to-assistant" href="#assistant">Ask the Bee</a>
+    </nav>
+  </header>
+
+  <main id="table" tabindex="-1">
+    <p id="notice" class="notice" role="status" hidden></p>
+
+    <div id="bench">
+      <section class="quilt" id="quilt" aria-labelledby="bench-title">
+        <div class="title-block">
+          <h1 id="bench-title">Big jobs, cut into <span class="whole">20-minute</span> pieces</h1>
+          <p>Paste a document to translate or a contact list to check. Volunteers each take a piece, and you sew the finished work back together.</p>
+          <div class="actions">
+            <button type="button" class="patch-button" data-open="new-job">Start a job</button>
+            <a class="plain" id="board-link" href="http://localhost:8091/">Or give 20 minutes to one</a>
+          </div>
+        </div>
+        <div class="job-block">
+          <h2 id="job-title"></h2>
+          <p id="job-line"></p>
+          <div class="actions" id="job-actions"></div>
+        </div>
+        <ol class="patches" id="patches" aria-label="Pieces of this job"></ol>
+      </section>
+      <section class="sheet" id="sheet" aria-labelledby="sheet-title" tabindex="-1" hidden></section>
+      <section class="sheet words" id="words" aria-labelledby="words-title" hidden></section>
+    </div>
+
+    <div id="volunteer" hidden></div>
+  </main>
+
+  <aside id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the Bee</h2>
+    <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. Everything else on the page still works.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div data-ns-slot="settings"></div>
+      <div data-ns-slot="chat"></div>
+      <details class="who"><summary>See which agent is working</summary><div data-ns-slot="agents"></div></details>
+    </div>
+    <p class="fine">The assistant sends your messages and this job’s text to the AI provider you choose. It can suggest and check. Only you can hand out a piece or sew one in.</p>
+  </aside>
+
+  <dialog id="new-job" aria-labelledby="new-job-title">
+    <form id="job-form" novalidate>
+      <h2 id="new-job-title">What needs doing?</h2>
+      <fieldset>
+        <legend>Kind of job</legend>
+        <label class="pick"><input type="radio" name="kind" value="translate" checked> <span><b>Translate a document</b> Volunteers write each part in another language.</span></label>
+        <label class="pick"><input type="radio" name="kind" value="check"> <span><b>Check a contact list</b> Volunteers phone each entry and report what changed.</span></label>
+      </fieldset>
+      <div class="pair">
+        <label>Name of the job <input name="title" maxlength="90" autocomplete="off" required></label>
+        <label data-for="translate">Into which language? <input name="language" maxlength="40" autocomplete="off"></label>
+      </div>
+      <label id="text-label">The document’s text <textarea name="text" rows="8" required></textarea></label>
+      <div class="pair">
+        <label>Your organization <input name="org" maxlength="90" autocomplete="organization"></label>
+        <label>Where volunteers send work back <input name="replyTo" maxlength="120" autocomplete="email" placeholder="An email address or phone number"></label>
+      </div>
+      <label class="rate">Pace to plan for <span><input name="rate" type="number" inputmode="decimal" min="1" max="40" step="0.5"> <span id="rate-unit"></span></span></label>
+      <p class="error" id="form-error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="submit" class="patch-button">Cut it into pieces</button>
+        <button type="button" class="plain" id="use-sample">Fill in the sample document</button>
+        <button type="button" class="plain" data-close>Close</button>
+      </div>
+      <p class="fine">Your text stays in this browser until you hand out a piece or ask the assistant. Leave out anything private.</p>
+    </form>
+  </dialog>
+
+  <dialog id="how" aria-labelledby="how-title">
+    <h2 id="how-title">How a bee works</h2>
+    <p>At a quilting bee, neighbors sit around one big quilt and finish in an afternoon what would take one person a winter. Small organizations have jobs like that too, and rarely the people to do them.</p>
+    <ol class="steps">
+      <li><b>Cut.</b> Your document or list becomes pieces of about 20 minutes. The assistant can group parts that belong together, agree on a shared word list and point out private details to hold back.</li>
+      <li><b>Hand out.</b> Every piece is a link. The work travels inside the link itself, so nobody needs an account and we never receive your text.</li>
+      <li><b>Check.</b> A finished piece comes back as a link too. Dates, times, numbers, addresses and agreed words are compared with the original, and you see what to look at.</li>
+      <li><b>Sew.</b> You read each piece and approve it. When the last one is in, you have the whole document.</li>
+    </ol>
+    <p>Finding volunteers is what <a href="https://micromatch.app/">MicroMatch</a> is for. The Bee makes a job small enough to post there.</p>
+    <button type="button" class="patch-button" data-close>Close</button>
+  </dialog>
+  <noscript><p class="notice">MicroMatch Bee runs in your browser and needs JavaScript.</p></noscript>
+</body>
+</html>
