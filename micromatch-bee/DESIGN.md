@@ -11,9 +11,8 @@
 - Type: Bricolage Grotesque for headings, Host Grotesk for text.
 - The patterns are real quilt blocks from MicroMatch (`bee/js/quilt.js`).
 
-## The Welcome Table
+## The example
 
-- Idea: the supper's blue door, with notes pinned to it. The guide in the sample job mentions the door, the yellow apron and the notes.
-- Unit: a tear-off tab on a flyer. Each tab is one piece of work and swings when picked.
-- The door is rendered in Blender from `art/door.py`.
+- It is a real public document, Ready.gov's power outage guide, because a wrong number in it matters. The page says which number was changed and that the volunteers are made up.
+- The kit's page uses the same cloth and white sheets, and plain cards for the list, so it is clear what a site adds and what it styles itself.
 - Words: the quilt is what you see, never what you have to read. Labels say share, came back and approve. No web addresses, agent names or model settings show unless someone asks for them.

@@ -33,3 +33,13 @@ now there's one connect button, a plain chat with a few questions you can tap, a
 tried hiding the message box until an account is connected. the conformance check looks for it while the page is still loading, so it only passed sometimes. the box always shows now, and sending too early points at the connect button.
 
 one sneaky bug: leaving a text field saves and redraws, which could swap out the button you were halfway through clicking. drawing waits for the click to finish now.
+
+## 2026-12-29: dropped the Welcome Table
+
+the second site was a made-up supper program that existed so the bee had someone to talk to. an invented partner agreeing with our own site doesn't prove anything, and it made the real part look fake too.
+
+the example is now Ready.gov's power outage guide with its official spanish. i changed one number on purpose (48 hours to 72) so there's a mistake to catch, and the page says so.
+
+the invented phone list went as well. a real list would've meant asking strangers to ring real numbers for a demo, so there just isn't one.
+
+the kit had a link to instructions that didn't exist, oops. it has its own page now with the steps and a working list.

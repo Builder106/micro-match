@@ -6,19 +6,16 @@ Plenty of people would give 20 minutes. Few can take on a 1,000-word handbook. T
 
 This is an entry for the Open Agentic Web Challenge. MicroMatch, the volunteering app in the rest of this repository, existed before the challenge. Everything in this folder was made for it, and none of it uses the app's code, accounts or data. The Bee borrows MicroMatch's name, colors and quilt patterns.
 
-There are two websites here, and they can ask each other for help:
+## What is real in the example
 
-- `bee/` is MicroMatch Bee.
-- `welcome-table/` is the Welcome Table, a made-up community supper with open pieces on its door.
-
-The Welcome Table, the town of Larkmoor, its people and its phone numbers are all invented. The page says so too.
+The page opens with a job that is halfway done. The English is Ready.gov's [power outage guide](https://www.ready.gov/power-outages), a public document, and the Spanish is its [official version](https://www.ready.gov/es/apagones). One number in the Spanish was changed, 48 hours to 72, to show how a mistake gets caught. The volunteers are made up. Ready.gov has no part in this project, and the page says all of this too.
 
 ## How a job travels
 
 1. The organization pastes its text. The page cuts it into pieces of about 20 minutes.
 2. Each piece becomes a link. The work is inside the link, so there is no account and no server.
 3. A volunteer opens the link, does the work and gets a link to send back.
-4. The page compares the finished piece with the original. In the sample job it finds that the last bus leaves at 8:15 in the original and 8:45 in the translation.
+4. The page compares the finished piece with the original. In the example it finds that a full freezer stays cold for 48 hours in the original and 72 in the translation.
 5. A person at the organization reads each piece and approves it. When every piece is approved, the page gives back the whole document.
 
 All of this works without an AI key.
@@ -27,7 +24,7 @@ All of this works without an AI key.
 
 | Agent | Job | What it can change |
 | --- | --- | --- |
-| `bee_host` | Talks to the visitor and asks the other agents and the partner site for help | Can start a job. Can ask to share the pieces or approve one |
+| `bee_host` | Talks to the visitor and asks the other agents for help | Can start a job. Can ask to share the pieces or approve one |
 | `cutter` | Groups parts that belong together, suggests a shared word list, holds back private details | The cut and the word list, until the pieces are shared |
 | `joiner` | Reads a returned piece beside the original | Can leave a note |
 
@@ -35,11 +32,9 @@ Anyone with a link can send text back, so a returned piece could contain instruc
 
 The model's suggestions go through the same checks as a person's. A cut that loses a paragraph, uses one twice or makes a piece longer than 30 minutes is refused, and so is a word list with words the document does not contain.
 
-## How the two sites help each other
+## What other sites can ask
 
-Someone on the Bee can ask which pieces are waiting at the Welcome Table. The page first asks permission to contact the other site, then the Welcome Table's own agent reads its board and answers with links.
-
-It works the other way as well. Someone at the Welcome Table can ask how many volunteers an 800-word flyer would need, and the Bee's agent works it out. Only the size of the job is sent, never its text.
+An assistant on another website can ask the Bee how many volunteers a job would need, such as an 800-word flyer. The Bee's agent works it out from the size alone, and the text is never sent. The Bee doesn't contact any other site itself.
 
 ## Put a board on your own site
 
@@ -50,7 +45,7 @@ It works the other way as well. Someone at the Welcome Table can ask how many vo
 <open-pieces src="open-pieces.json"></open-pieces>
 ```
 
-On the Bee, choose "Share the other pieces", then "Show them on our website instead", to get the `open-pieces.json` file. If your site has its own agents, `open-pieces-action.js` lets them, and agents on other sites, find a piece that fits someone's time and language. The Welcome Table uses both files.
+On the Bee, choose "Share the other pieces", then "Show them on our website instead", to get the `open-pieces.json` file. If your site has its own agents, `open-pieces-action.js` lets them, and agents on other sites, find a piece that fits someone's time and language. `bee/kit/index.html` has the steps and a working list.
 
 ## Run it
 
@@ -62,10 +57,9 @@ The server comes from the challenge's own repository, so clone both into the sam
 git clone https://github.com/cognizant-ai-lab/agentic-web
 git clone https://github.com/Builder106/micro-match
 node agentic-web/skills/agentify-website/scripts/serve_site.mjs micro-match/micromatch-bee/bee --port 8090 --open-as 127.0.0.1
-node agentic-web/skills/agentify-website/scripts/serve_site.mjs micro-match/micromatch-bee/welcome-table --port 8091 --open-as localhost
 ```
 
-Run the two servers in separate terminals, then open http://127.0.0.1:8090/ and http://localhost:8091/. The different host names keep one site's saved key away from the other.
+Then open http://127.0.0.1:8090/.
 
 To talk to the agents, press "Connect a free account" and approve it on OpenRouter, or open "I have my own AI key" and paste one from another provider. The key stays in your browser and goes only to that provider. Use one with a low spending limit. The agents and their tools are hidden at first. To watch them work, open "How it works" and turn on "Show what the AI is doing behind the scenes".
 
@@ -86,7 +80,7 @@ node agentic-web/conformance/check_site.mjs http://127.0.0.1:8090/ --local-site
 node agentic-web/skills/agentify-website/scripts/build_network.mjs micro-match/micromatch-bee/bee/micromatch_bee.hocon --manifest micro-match/micromatch-bee/bee/agent-manifest.json
 ```
 
-- `scripts/make-board.mjs` rewrites the Welcome Table's board after a change to the sample jobs or the kit.
+- `scripts/make-board.mjs` rewrites the list on the kit's page after a change to the example job.
 
 ## Limits
 
@@ -96,4 +90,4 @@ node agentic-web/skills/agentify-website/scripts/build_network.mjs micro-match/m
 
 ## License
 
-MIT. The `runtime/` folders are unchanged copies of the agentic-web runtime under the Apache License 2.0 (`bee/runtime/LICENSE.txt`). The Bricolage Grotesque and Host Grotesk fonts are under the SIL Open Font License, in each `fonts/` folder.
+MIT. `bee/runtime/` is an unchanged copy of the agentic-web runtime under the Apache License 2.0 (`bee/runtime/LICENSE.txt`). The Bricolage Grotesque and Host Grotesk fonts are under the SIL Open Font License, in `bee/fonts/`.
