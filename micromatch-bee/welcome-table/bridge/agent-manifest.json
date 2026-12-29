@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "welcome_table"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

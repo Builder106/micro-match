@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "welcome_table",
+      "front_man": "table_host",
+      "aliases": [
+        "welcome_table",
+        "table_host"
+      ],
+      "url": "welcome_table"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

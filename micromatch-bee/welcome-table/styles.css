@@ -1,0 +1,79 @@
+/* A blue door with notes pinned to it, and a flyer with tabs you can tear off. */
+@font-face { font-family: Bricolage; src: url("fonts/bricolage-200_800-normal.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: Host; src: url("fonts/host-300_800-normal.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+
+:root { color-scheme: light; --ink: #14233A; --soft: #44546B; --door: #17457A; --apron: #F4BE4F; --pin: #E8484F; --shadow: 0 1px 1px rgb(5 15 35 / .4), 6px 14px 22px rgb(5 15 35 / .42); --settle: cubic-bezier(.16, 1, .3, 1); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--door); color: var(--ink); font: 400 1.0625rem/1.5 Host, system-ui, sans-serif; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--door) url("img/door.webp") center / cover; }
+h1, h2 { margin: 0; font-family: Bricolage, system-ui, sans-serif; font-weight: 780; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(2.7rem, 2rem + 3vw, 4.4rem); }
+h2 { font-size: 1.55rem; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+.skip { position: absolute; left: 1rem; top: -4rem; z-index: 5; background: #fff; padding: .6rem 1rem; }
+.skip:focus { top: .5rem; }
+
+.door { max-width: 88rem; margin: auto; padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 3vw, 3rem); display: grid; gap: clamp(1.5rem, 2.4vw, 2.5rem); grid-template-columns: minmax(0, 2.1fr) minmax(20rem, 1fr); align-items: start; }
+.notes { display: grid; gap: inherit; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.note { position: relative; background: #fff; padding: 2.4rem clamp(1.2rem, 2vw, 2rem) 1.8rem; box-shadow: var(--shadow); display: grid; gap: .8rem; }
+.note::before { content: ""; position: absolute; top: -.7rem; left: 50%; width: 2.7rem; aspect-ratio: 1; background: url("pin.svg") center / contain no-repeat; }
+.supper { grid-column: 1 / -1; rotate: -.5deg; background: var(--apron); }
+.big { font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+.flyer { grid-column: 1 / -1; rotate: .4deg; padding-bottom: 0; }
+.flyer h2 { font-size: clamp(2rem, 1.5rem + 1.8vw, 3.1rem); }
+.flyer > p { max-width: 42rem; }
+.small:nth-of-type(2) { rotate: .8deg; }
+.small { rotate: -.9deg; }
+.assistant { padding-inline: 1.1rem; }
+
+/* The tabs. Each hangs from the flyer and swings when it is picked. */
+open-pieces { display: block; min-height: 12rem; margin: .6rem calc(-1 * clamp(1.2rem, 2vw, 2rem)) 0; border-top: 2px dashed #9AA7BA; }
+open-pieces > p { padding: 1.5rem clamp(1.2rem, 2vw, 2rem); }
+open-pieces ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+open-pieces li + li { border-left: 2px dashed #9AA7BA; }
+open-pieces a { display: flex; flex-direction: column; gap: .5rem; height: 100%; min-height: 12.5rem; padding: 1rem .7rem 1.1rem; background: #fff; text-decoration: none; transform-origin: 50% 0; transition: rotate .5s var(--settle), translate .5s var(--settle), background .3s, box-shadow .5s var(--settle); }
+open-pieces b { font-family: Bricolage, system-ui, sans-serif; font-size: 1.12rem; line-height: 1.12; letter-spacing: -.015em; }
+open-pieces span { font-size: .93rem; line-height: 1.3; color: var(--soft); }
+open-pieces span:last-of-type { margin-top: auto; color: var(--ink); font-weight: 700; }
+open-pieces a:hover, open-pieces a:focus-visible, open-pieces [data-chosen] a { position: relative; z-index: 1; rotate: 2.4deg; translate: 0 6px; background: var(--apron); box-shadow: var(--shadow); }
+open-pieces a:is(:hover, :focus-visible) span, open-pieces [data-chosen] span { color: var(--ink); }
+open-pieces a:active { translate: 0 14px; }
+
+footer { grid-column: 1 / -1; color: #fff; text-shadow: 0 1px 3px rgb(5 15 35 / .8); }
+
+/* The assistant */
+.fine { font-size: .9rem; color: var(--soft); }
+.assistant > p { font-size: .95rem; }
+.assistant input, .assistant select, .assistant textarea { font: inherit; }
+#agent-app {
+  --ns-font: Host, system-ui, sans-serif; --ns-bg: #fff; --ns-fg: #14233A; --ns-primary: #17457A; --ns-accent: #A8232D;
+  --ns-border: #C5CEDB; --ns-panelbg: #fff; --ns-msgbg: #EDF2F8; --ns-muted: #44546B;
+  display: flex; flex-direction: column; gap: .6rem; min-width: 0;
+}
+#agent-app > * { flex: none; }
+#agent-app [data-ns-slot=chat] { height: 30rem; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+.who summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
+
+@media (max-width: 1080px) {
+  .door { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .notes { grid-template-columns: minmax(0, 1fr); }
+  .notes > * { grid-column: 1; }
+  open-pieces ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  open-pieces li:nth-child(odd) { border-left: 0; }
+  open-pieces li:nth-child(n + 3) { border-top: 2px dashed #9AA7BA; }
+  open-pieces a { min-height: 10rem; }
+}
