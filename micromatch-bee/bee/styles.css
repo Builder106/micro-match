@@ -58,7 +58,7 @@ label > input, label > select, label > textarea { font-weight: 400; margin-top: 
 .jobs select { width: auto; max-width: 17rem; padding: .3rem .5rem; margin: 0 0 0 .35rem; background: transparent; border-color: var(--ink); text-overflow: ellipsis; }
 .plain { background: none; border: 0; padding: .4rem 0; cursor: pointer; font-weight: 600; text-decoration: underline dashed; text-underline-offset: .25em; text-decoration-thickness: 1.5px; }
 .plain:hover { text-decoration-style: solid; }
-.patch-button { position: relative; padding: .8rem 1.35rem; background: var(--madder); color: #000; font-weight: 700; border: 0; border-radius: var(--radius); cursor: pointer; transition: translate .35s var(--settle), rotate .35s var(--settle), box-shadow .35s var(--settle); }
+.patch-button { position: relative; text-decoration: none; padding: .8rem 1.35rem; background: var(--madder); color: #000; font-weight: 700; border: 0; border-radius: var(--radius); cursor: pointer; transition: translate .35s var(--settle), rotate .35s var(--settle), box-shadow .35s var(--settle); }
 .patch-button::after { content: ""; position: absolute; inset: 4px; border: 1.5px dashed rgb(0 0 0 / .55); border-radius: 1px; pointer-events: none; }
 .patch-button:hover { translate: 0 -2px; rotate: -.7deg; box-shadow: 0 6px 0 rgb(28 31 59 / .25); }
 .patch-button:active { translate: 0; rotate: 0deg; box-shadow: none; }
@@ -127,8 +127,14 @@ label > input, label > select, label > textarea { font-weight: 400; margin-top: 
 .words dl > div { display: flex; flex-wrap: wrap; gap: 0 .5rem; background: var(--mist); padding: .4rem .7rem; border-radius: var(--radius); }
 .words dt { color: var(--soft); }
 .words dd { margin: 0; font-weight: 700; }
-.words form { display: grid; gap: .9rem; justify-items: start; }
-.words label { width: 100%; }
+.word-rows { display: grid; gap: .5rem; max-width: 40rem; }
+.word-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.share { list-style: none; margin: 0; padding: 0; display: grid; }
+.share li { display: grid; gap: .6rem; padding: 1rem 0; border-top: 1.5px dashed var(--line); }
+summary { cursor: pointer; }
+dialog > button { justify-self: start; }
+dialog details[open] > summary { margin-bottom: .7rem; }
+dialog details > * + * { margin-top: .7rem; }
 div.words { display: grid; gap: .8rem; }
 div.words h2 { font-size: 1.3rem; }
 
@@ -180,15 +186,7 @@ dialog dd { margin: 0; }
   flex: 1 0 auto; display: flex; flex-direction: column; gap: .6rem;
 }
 #agent-app [data-ns-slot=chat] { flex: 1 0 30rem; height: 30rem; }
-#agent-app .ns-chat { background: var(--ns-bg); }
-#agent-app input, #agent-app textarea, #agent-app select { border-width: 1px; }
-#agent-app label { font-weight: 400; margin: 4px 0; }
-#agent-app input[type=checkbox], #agent-app input[type=radio] { width: auto; }
-#agent-app .ns-header { flex-wrap: wrap; }
 #agent-app button { margin: 0; }
-#agent-app .ns-w-choice { color: var(--ns-fg); }
-#agent-app .ns-consent-title:focus { outline: none; }
-.who summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
 
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: var(--settle); }
 
@@ -208,10 +206,3 @@ dialog dd { margin: 0; }
   .top nav { width: 100%; }
   .jobs { width: 100%; }
 }
-
-/* The runtime's card that asks before another site is contacted. */
-#agent-app .ns-consent { background: #fffbeb; }
-#agent-app .ns-consent-actions { flex-wrap: wrap; }
-#agent-app .ns-consent-actions button { white-space: nowrap; }
-#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
-#agent-app .ns-msg { overflow-wrap: break-word; }

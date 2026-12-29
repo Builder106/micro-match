@@ -46,7 +46,7 @@ test("a proposed layout is refused when a block is missing, doubled, unknown or 
   assert.match(Job.layOut(job, { pieces: [piece(["b1", "b2"]), piece(["b1"])] }).reason, /twice/);
   assert.match(Job.layOut(job, { pieces: [piece(["b9"])] }).reason, /no block b9/);
   assert.match(Job.layOut(job, { pieces: [piece(["b1", "b2"])] }).reason, /over 30 minutes/);
-  assert.match(Job.layOut(job, { pieces: [], heldBack: [{ block: "b1", reason: "x" }, { block: "b2", reason: "x" }] }).reason, /nothing to hand out/);
+  assert.match(Job.layOut(job, { pieces: [], heldBack: [{ block: "b1", reason: "x" }, { block: "b2", reason: "x" }] }).reason, /nothing to share/);
   const good = Job.layOut(job, { pieces: [piece(["b2"])], heldBack: [{ block: "b1", reason: "Has a home address" }] });
   assert.equal(good.ok, true);
   assert.equal(good.job.pieces[0].minutes, 25);
@@ -94,10 +94,10 @@ test("damaged, foreign and oversized links are refused", async () => {
 test("a finished piece needs the right job and secret, and foreign blocks are dropped", () => {
   const job = guideJob();
   const answers = [{ block: "b5", text: "Qué servimos" }, { block: "b1", text: "Not theirs" }];
-  assert.match(Job.takeBack(job, back(job, "p3", answers, { token: "guess" })).reason, /doesn’t match/);
+  assert.match(Job.takeBack(job, back(job, "p3", answers, { token: "guess" })).reason, /older link/);
   assert.match(Job.takeBack(job, back(job, "p3", answers, { job: "other" })).reason, /another job/);
   assert.match(Job.takeBack(null, back(job, "p3", answers)).reason, /another job/);
-  assert.match(Job.takeBack(job, back(job, "p1", answers)).reason, /already sewn/);
+  assert.match(Job.takeBack(job, back(job, "p1", answers)).reason, /already approved/);
   const taken = Job.takeBack(job, back(job, "p3", answers));
   assert.deepEqual(taken.piece.answers.map((answer) => answer.block), ["b5"]);
   assert.match(Job.sew(taken.job, "p3").reason, /1 of 2 parts/);
@@ -107,7 +107,7 @@ test("the checks catch a changed time, a missing address, an ignored word and co
   const block = { id: "b1", text: "Come at 5:30 to the supper, or see example.org for the full list of dates." };
   const check = (text) => Job.checkAnswers({ kind: "translate", blocks: [block], words: [{ term: "supper", use: "cena" }], answers: [{ block: "b1", text }] }).map((note) => note.message);
   assert.deepEqual(check("Ven a las 5:30 a la cena, o mira example.org para ver todas las fechas."), []);
-  assert.match(check("Ven a las 5:45 a la cena, o mira example.org para ver todas las fechas.").join(), /has 5:30.*has 5:45/);
+  assert.match(check("Ven a las 5:45 a la cena, o mira example.org para ver todas las fechas.").join(), /says 5:30.*says 5:45/);
   assert.match(check("Ven a las 5:30 a la cena, o mira la web para ver todas las fechas.").join(), /example\.org/);
   assert.match(check("Ven a las 5:30 a comer, o mira example.org para ver todas las fechas.").join(), /cena/);
   assert.deepEqual(check(block.text), ["This is still the original text."]);
@@ -118,7 +118,7 @@ test("the sample's one planted mistake is the only thing the checks find", () =>
   const job = guideJob();
   assert.deepEqual(job.pieces.map((piece) => piece.state), ["sewn", "back", "open", "open", "back", "open"]);
   const notes = job.pieces.filter((piece) => piece.answers).flatMap((piece) => Job.reviewPiece(job, piece));
-  assert.deepEqual(notes.map((note) => note.block), ["b4", "b4"]);
+  assert.deepEqual(notes.map((note) => note.block), ["b4"]);
   assert.match(notes[0].message, /15/);
   for (const piece of [...job.pieces, ...placesJob().pieces]) assert.ok(piece.minutes >= 8 && piece.minutes <= 30, `${piece.title}: ${piece.minutes}`);
   assert.equal(Job.createJob(FRESH_GUIDE).ok, true);
@@ -150,7 +150,7 @@ test("an entry marked as changed has to say what changed", () => {
 });
 
 test("an estimate needs only a size", () => {
-  assert.deepEqual(Job.estimate({ kind: "check", size: 20 }), { ok: true, pieces: 4, minutesEach: 20, totalMinutes: 80, pace: "4 minutes for each entry" });
+  assert.deepEqual(Job.estimate({ kind: "check", size: 20 }), { ok: true, pieces: 4, minutesEach: 20, totalMinutes: 80, pace: "4 minutes for each call" });
   assert.equal(Job.estimate({ kind: "translate", size: 450 }).pieces, 3);
   assert.equal(Job.estimate({ kind: "translate", size: 1 }).pieces, 1);
 });

@@ -50,7 +50,7 @@ Partner tools ask another site's assistant after the visitor agrees on a card th
 """,
 
             "cruse_rules": """
-PRESENTATION: Reply in one to four short, plain sentences or a short list. A Markdown table needs no tool call. Use render_cruse with {"version":1,"components":[...]} only when a choice helps. Give each component a stable id. A choice has options, each with title, value and optional subtitle.
+PRESENTATION: Never mention ids, tools, agents, JSON or statuses. Reply in one to four short, plain sentences or a short list. A Markdown table needs no tool call. Use render_cruse with {"version":1,"components":[...]} only when a choice helps. Give each component a stable id. A choice has options, each with title, value and optional subtitle.
 """
         }
     },

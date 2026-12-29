@@ -20,7 +20,7 @@ export const KINDS = {
   },
   check: {
     label: "Check a contact list",
-    unit: "minutes for each entry",
+    unit: "minutes for each call",
     rate: 4,
     minRate: 1,
     maxRate: 15,
@@ -119,7 +119,7 @@ export function createJob(input) {
   const rate = Number(input.rate) || kind.rate;
   if (rate < kind.minRate || rate > kind.maxRate) return refuse(`Choose a pace from ${kind.minRate} to ${kind.maxRate} ${kind.unit}.`, "rate");
   const blocks = toBlocks(input.kind, text, rate);
-  if (!blocks.length) return refuse(input.kind === "check" ? "Paste the list, one entry on each line." : "Paste the document’s text.", "text");
+  if (!blocks.length) return refuse(input.kind === "check" ? "Paste the list, one place on each line." : "Paste the text to translate.", "text");
   const job = {
     id: input.id || randomId(),
     title: title.slice(0, 90),
@@ -196,7 +196,7 @@ function newPiece(job, index, { title, blocks, note }) {
  * each piece fits in one sitting.
  */
 export function layOut(job, proposal) {
-  if (job.opened) return refuse("These pieces are already open to volunteers, so the cut can’t change. Start a new job to cut it differently.");
+  if (job.opened) return refuse("These pieces are already shared, so how they’re split can’t change. Start a new job to split it differently.");
   const order = new Map(job.blocks.map((block, index) => [block.id, index]));
   const seen = new Set();
   const heldBack = proposal.heldBack || [];
@@ -207,7 +207,7 @@ export function layOut(job, proposal) {
   }
   const missing = job.blocks.filter((block) => !seen.has(block.id)).map((block) => block.id);
   if (missing.length) return refuse(`These blocks are in no piece: ${missing.join(", ")}. Put each one in a piece or hold it back.`);
-  if (!proposal.pieces.length) return refuse("Every block is held back, so there is nothing to hand out.");
+  if (!proposal.pieces.length) return refuse("You’re keeping every part, so there is nothing to share.");
   const pieces = proposal.pieces.map((piece, index) => newPiece(job, index, {
     title: piece.title.trim().slice(0, 80),
     blocks: [...piece.blocks].sort((a, b) => order.get(a) - order.get(b)),
@@ -305,25 +305,28 @@ function checkTranslation(block, words, text) {
     if (at === -1) lost.push(number);
     else written.splice(at, 1);
   }
-  if (lost.length) messages.push(`The original has ${lost.join(", ")}, and this doesn’t.`);
-  if (written.length) messages.push(`This has ${written.join(", ")}, and the original doesn’t.`);
+  if (lost.length && lost.length === written.length) messages.push(`The original says ${lost.join(", ")}. This says ${written.join(", ")}.`);
+  else {
+    if (lost.length) messages.push(`${lost.join(", ")} is in the original and missing here.`);
+    if (written.length) messages.push(`${written.join(", ")} is here but not in the original.`);
+  }
   for (const address of block.text.match(/\b(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}(?:\/\S*)?/gi) || []) {
     if (!text.includes(address)) messages.push(`Keep ${address} exactly as it is.`);
   }
   for (const entry of words) {
-    if (hasTerm(block.text, entry.term) && !hasTerm(text, entry.use)) messages.push(`The word list says to write “${entry.use}” for “${entry.term}”.`);
+    if (hasTerm(block.text, entry.term) && !hasTerm(text, entry.use)) messages.push(`Everyone is using “${entry.use}” for “${entry.term}”.`);
   }
   const ratio = countWords(text) / Math.max(1, countWords(block.text));
-  if (countWords(block.text) > 8 && ratio < 0.4) messages.push("This is much shorter than the original. Check that nothing is missing.");
+  if (countWords(block.text) > 8 && ratio < 0.4) messages.push("This is much shorter than the original. Is something missing?");
   return messages;
 }
 
 /** Take a finished piece back in, if it belongs to this job. */
 export function takeBack(job, data) {
   const piece = job?.pieces.find((item) => item.id === data?.piece);
-  if (data?.v !== 1 || !job || data.job !== job.id || !piece) return refuse("This finished piece belongs to another job. Open it in the browser where that job was made.");
-  if (!piece.token || data.token !== piece.token) return refuse("This link doesn’t match the piece that was handed out, so it was not added.");
-  if (piece.state === "sewn") return refuse(`“${piece.title}” is already sewn in. This copy was not added.`);
+  if (data?.v !== 1 || !job || data.job !== job.id || !piece) return refuse("This finished piece belongs to another job. Open it on the computer where you started that job.");
+  if (!piece.token || data.token !== piece.token) return refuse("This is from an older link that no longer works, so it was not added.");
+  if (piece.state === "sewn") return refuse(`“${piece.title}” is already approved. This copy was not added.`);
   const wanted = new Set(piece.blocks);
   const answers = (Array.isArray(data.answers) ? data.answers : [])
     .filter((answer) => wanted.has(answer?.block) && isText(answer.text ?? "", MAX_TEXT))
@@ -348,7 +351,7 @@ export function reviewPiece(job, piece) {
 export function canSew(job, pieceId) {
   const piece = job.pieces.find((item) => item.id === pieceId);
   if (!piece) return refuse("There is no such piece.");
-  if (piece.state !== "back") return refuse(piece.state === "sewn" ? "This piece is already sewn in." : "This piece has not come back yet.");
+  if (piece.state !== "back") return refuse(piece.state === "sewn" ? "This piece is already approved." : "This piece has not come back yet.");
   const answered = new Set(piece.answers.filter((answer) => answer.verdict || answer.text).map((answer) => answer.block));
   const gaps = piece.blocks.filter((id) => !answered.has(id)).length;
   if (gaps) return refuse(`${gaps} of ${piece.blocks.length} parts of this piece are empty. Send it back to be finished.`);
@@ -371,7 +374,7 @@ export function sendBack(job, pieceId, ask) {
 /** The finished document or list, in the original order. */
 export function join(job) {
   const waiting = job.pieces.filter((piece) => piece.state !== "sewn");
-  if (!job.pieces.length || waiting.length) return refuse(`${waiting.length} of ${job.pieces.length} pieces are not sewn in yet.`);
+  if (!job.pieces.length || waiting.length) return refuse(`${waiting.length} of ${job.pieces.length} pieces are not approved yet.`);
   const answers = new Map(job.pieces.flatMap((piece) => piece.answers.map((answer) => [answer.block, answer])));
   const text = job.blocks.map((block) => {
     const answer = answers.get(block.id);

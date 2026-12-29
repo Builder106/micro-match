@@ -9,6 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="agent-manifest" href="agent-manifest.json">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
   <script type="module" src="js/page.js"></script>
   <script type="module" src="site.js"></script>
 </head>
@@ -44,14 +45,19 @@
 
     <aside class="note assistant" id="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask at the door</h2>
-      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. Everything else on the page still works.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div data-ns-slot="settings"></div>
-        <div data-ns-slot="chat"></div>
-        <details class="who"><summary>See which agent is working</summary><div data-ns-slot="agents"></div></details>
+      <p id="assistant-status" role="status">Getting ready. If this message stays, it could not load. Everything else on the page still works.</p>
+      <div id="connect" class="connect" hidden>
+        <button type="button" class="patch-button" id="connect-free">Connect a free account</button>
+        <p class="fine">You sign in to OpenRouter and press approve. There is nothing to copy.</p>
       </div>
-      <p class="fine">The assistant sends your messages to the AI provider you choose.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header" class="workings"></div>
+        <div data-ns-slot="chat"></div>
+        <div id="ideas" class="ideas" hidden></div>
+        <details id="own-key" class="own-key"><summary>I have my own AI key</summary><div data-ns-slot="settings"></div></details>
+        <div data-ns-slot="agents" class="workings"></div>
+      </div>
+      <p class="fine">When you ask something, your message goes to the AI company you connect.</p>
     </aside>
 
     <footer>

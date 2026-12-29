@@ -122,7 +122,7 @@ export class Bench {
   addNote({ pieceId, blockId, note }) {
     if (this.task) return this.refuseVolunteer();
     const piece = this.job.pieces.find((item) => item.id === pieceId);
-    if (piece?.state !== "back") return refuse("Notes go on pieces that have come back and are not sewn in.");
+    if (piece?.state !== "back") return refuse("Notes go on pieces that have come back and are not approved yet.");
     if (!piece.blocks.includes(blockId)) return refuse(`Block ${blockId} is not in this piece. It has ${piece.blocks.join(", ")}.`);
     if (piece.notes.length >= 12) return refuse("This piece has enough notes already.");
     const notes = [...piece.notes, { block: blockId, message: note.trim() }];

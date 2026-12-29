@@ -22,13 +22,15 @@ function el(tag, props = {}, ...children) {
   return node;
 }
 
+const mailto = (to, subject, body) => `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
 const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
 
 const STATES = {
-  draft: "Not handed out yet",
-  open: "Out with a volunteer",
-  back: "Back, ready for you to read",
-  sewn: "Sewn in",
+  draft: "Not shared yet",
+  open: "With a volunteer",
+  back: "Came back",
+  sewn: "Approved",
 };
 
 class Page {
@@ -38,6 +40,7 @@ class Page {
   }
 
   async start() {
+    this.watchPointer();
     this.wireDialogs();
     this.wireForm();
     $("#undo").addEventListener("click", () => {
@@ -69,7 +72,7 @@ class Page {
     const result = this.bench.takeBack(found.data);
     this.opened = result.ok ? result.piece.id : null;
     this.draw();
-    this.say(result.ok ? `“${result.piece.title}” is back${result.piece.by ? ` from ${result.piece.by}` : ""}. Read it below, then sew it in.` : result.reason);
+    this.say(result.ok ? `“${result.piece.title}” is back${result.piece.by ? ` from ${result.piece.by}` : ""}. Read it below, then approve it.` : result.reason);
     if (result.ok) this.focusSheet();
   }
 
@@ -79,7 +82,23 @@ class Page {
     notice.hidden = !text;
   }
 
+  /** Leaving a field saves it, and that can happen halfway through a click. Drawing then would
+   *  replace the button under the pointer, so it waits until the click is over. */
+  watchPointer() {
+    const release = () => setTimeout(() => {
+      this.pressing = false;
+      if (this.waiting) this.redraw();
+    });
+    window.addEventListener("pointerdown", () => {
+      this.pressing = true;
+    }, true);
+    window.addEventListener("pointerup", release, true);
+    window.addEventListener("pointercancel", release, true);
+  }
+
   redraw() {
+    this.waiting = Boolean(this.pressing);
+    if (this.waiting) return;
     if (!document.startViewTransition) {
       this.draw();
       return;
@@ -88,6 +107,11 @@ class Page {
   }
 
   draw() {
+    this.drawPage();
+    document.dispatchEvent(new Event("page-drawn"));
+  }
+
+  drawPage() {
     const { task, job } = this.bench;
     document.body.dataset.side = task ? "volunteer" : "organization";
     $("#bench").hidden = Boolean(task);
@@ -117,15 +141,15 @@ class Page {
     const minutes = job.pieces.reduce((sum, piece) => sum + piece.minutes, 0);
     $("#job-title").textContent = job.title;
     const progress = job.opened
-      ? `${count("sewn")} of ${plural(job.pieces.length, "piece")} sewn in. ${count("back") ? `${count("back")} came back and ${count("back") === 1 ? "waits" : "wait"} for you.` : ""} ${count("open") ? `${count("open")} still out.` : ""}`
-      : `${plural(job.pieces.length, "piece")}, about ${minutes} minutes of work in all. Open a piece to change it, or hand them all out.`;
-    $("#job-line").textContent = `${job.sample ? "A made-up sample. " : ""}${progress}`;
+      ? `${count("sewn")} of ${plural(job.pieces.length, "piece")} approved. ${count("back") ? `${count("back")} came back for you to read.` : ""} ${count("open") ? `${count("open")} ${count("open") === 1 ? "is" : "are"} with volunteers.` : ""}`
+      : `${plural(job.pieces.length, "piece")}, about ${minutes} minutes in all. Open one to change it, or share them all.`;
+    $("#job-line").textContent = `${job.sample ? "This is an example. " : ""}${progress}`;
     const actions = [];
     const next = job.pieces.find((piece) => piece.state === "back");
     if (next) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.toggle(next.id) }, `Read “${next.title}”`));
-    if (!job.opened) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.confirmOpen() }, `Hand out ${plural(job.pieces.length, "piece")}`));
+    if (!job.opened) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.confirmOpen() }, `Share ${plural(job.pieces.length, "piece")}`));
     if (job.opened && count("sewn") === job.pieces.length) actions.push(el("button", { type: "button", class: "patch-button", onclick: () => this.showJoined() }, "Get the finished work"));
-    if (count("open")) actions.push(el("button", { type: "button", class: "plain", onclick: () => this.showBoard() }, "Put the open pieces on your website"));
+    if (count("open")) actions.push(el("button", { type: "button", class: "plain", onclick: () => this.showBoard() }, "Share the other pieces"));
     $("#job-actions").replaceChildren(...actions);
   }
 
@@ -137,7 +161,7 @@ class Page {
         el("span", { class: "cloth", "aria-hidden": "true" }),
         el("span", { class: "label" },
           el("b", {}, piece.title),
-          el("span", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${notes ? `, ${plural(notes, "note")}` : ""}`))));
+          el("span", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${notes ? `. ${plural(notes, "thing")} to check` : piece.state === "back" ? ", ready to read" : ""}`))));
   }
 
   toggle(id) {
@@ -168,8 +192,8 @@ class Page {
     }
     sheet.replaceChildren(
       el("div", { class: "sheet-head" },
-        el("div", {}, el("h2", { id: "sheet-title" }, piece.title), el("p", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${piece.by ? `, by ${piece.by}` : ""}.`)),
-        el("button", { type: "button", class: "plain", onclick: () => this.close() }, "Fold it away")),
+        el("div", {}, el("h2", { id: "sheet-title" }, piece.title), el("p", {}, `${plural(piece.minutes, "minute")}. ${STATES[piece.state]}${piece.by ? `${piece.state === "back" ? " from" : ", done by"} ${piece.by}` : ""}.`)),
+        el("button", { type: "button", class: "plain", onclick: () => this.close() }, "Close")),
       ...(piece.state === "draft" ? this.draftSheet(job, piece) : []),
       ...(piece.state === "open" ? this.openSheet(job, piece) : []),
       ...(piece.state === "back" ? this.backSheet(job, piece) : []),
@@ -185,14 +209,14 @@ class Page {
     const title = el("input", { value: piece.title, maxLength: 80, onchange: save });
     const note = el("textarea", { value: piece.note, maxLength: 300, rows: 2, onchange: save });
     return [
-      el("div", { class: "pair" }, el("label", {}, "Name of this piece ", title), el("label", {}, "A note for the volunteer ", note)),
+      el("div", { class: "pair" }, el("label", {}, "Name ", title), el("label", {}, "Anything they should know? ", note)),
       el("ul", { class: "rows" }, this.blocksOf(job, piece).map((block) => {
         const contacts = findContacts(block.text);
         return el("li", {},
           el("p", { class: "source" }, block.text),
           el("div", {},
-            contacts.length && job.kind === "translate" ? el("p", { class: "note" }, `This part has contact details: ${contacts.join(", ")}. Check that they are public before you hand it out.`) : null,
-            el("label", {}, "Move this part to ", this.mover(job, piece, block))));
+            contacts.length && job.kind === "translate" ? el("p", { class: "note" }, `This part has contact details: ${contacts.join(", ")}. Are you happy for a volunteer to see them?`) : null,
+            el("label", {}, "This part goes in ", this.mover(job, piece, block))));
       })),
     ];
   }
@@ -202,7 +226,7 @@ class Page {
     const options = [
       ...job.pieces.map((item) => el("option", { value: item.id, selected: item.id === piece.id }, item.title)),
       el("option", { value: "new" }, "A new piece"),
-      el("option", { value: "hold" }, "Hold back, I’ll do it myself"),
+      el("option", { value: "hold" }, "Keep it, I’ll do it myself"),
     ];
     return el("select", {
       onchange: (event) => {
@@ -211,7 +235,7 @@ class Page {
         const target = pieces.find((item) => item.id === to);
         if (target) target.blocks.push(block.id);
         if (to === "new") pieces.push({ title: block.text.slice(0, 40), blocks: [block.id], note: "" });
-        const heldBack = to === "hold" ? [...job.heldBack, { block: block.id, reason: "Held back by hand" }] : job.heldBack;
+        const heldBack = to === "hold" ? [...job.heldBack, { block: block.id, reason: "Kept by the organization" }] : job.heldBack;
         const result = this.bench.layOut({ pieces: pieces.filter((item) => item.blocks.length), heldBack });
         this.report(result);
         if (!result.ok) event.target.value = piece.id;
@@ -220,32 +244,41 @@ class Page {
   }
 
   openSheet(job, piece) {
-    const field = el("input", { readOnly: true, "aria-label": "Link for the volunteer", onfocus: (event) => event.target.select() });
-    const visit = el("a", { class: "plain" }, "See what the volunteer sees");
-    this.bench.pieceLink(piece.id).then((link) => {
-      field.value = link;
-      visit.href = link;
-    });
     return [
-      el("p", {}, piece.asks?.length ? `You asked for: ${piece.asks[0]}` : "Send this link to one person. The work is inside the link, and what they finish comes back to you as another link. Open that one in this browser."),
-      el("div", { class: "actions" }, field, this.copyButton(() => field.value, "Copy the link"), visit),
+      piece.asks?.length ? el("p", {}, `You asked for: ${piece.asks[0]}`) : null,
+      el("p", {}, "Send this to one volunteer. When they send theirs back, open it on this computer."),
+      this.sendButtons(job, piece),
       this.rows(job, piece, []),
-    ];
+    ].filter(Boolean);
+  }
+
+  /** Ways to get one piece to a volunteer. The address itself is long, so it is never shown. */
+  sendButtons(job, piece) {
+    const visit = el("a", { class: "plain" }, "See what they’ll see");
+    const email = el("a", { class: "plain" }, "Email it");
+    let message = "";
+    this.bench.pieceLink(piece.id).then((link) => {
+      const work = job.kind === "translate" ? `put part of “${job.title}” into ${job.language}` : `phone a few places for “${job.title}”`;
+      message = `Hi! Could you help ${job.org || "us"} ${work}? It takes about ${plural(piece.minutes, "minute")}. Open this to start:\n\n${link}`;
+      visit.href = link;
+      email.href = mailto("", `Could you spare ${piece.minutes} minutes?`, message);
+    });
+    return el("div", { class: "actions" }, this.copyButton(() => message, "Copy the message"), email, visit);
   }
 
   backSheet(job, piece) {
-    const notes = [...reviewPiece(job, piece), ...piece.notes.map((note) => ({ ...note, message: `From the assistant: ${note.message}` }))];
+    const notes = [...reviewPiece(job, piece), ...piece.notes.map((note) => ({ ...note, message: `From the Bee: ${note.message}` }))];
     const ask = el("input", { maxLength: 400, placeholder: "The last bus is at 8:15, not 8:45." });
     return [
-      el("p", {}, notes.length ? `${plural(notes.length, "thing")} to look at, beside the text.` : "Numbers, addresses and agreed words all match. Read it once yourself before you sew it in."),
+      el("p", {}, notes.length ? `${plural(notes.length, "thing")} to check, marked in red below.` : "The numbers and addresses match. Please read it once yourself before you approve it."),
       this.rows(job, piece, notes),
-      el("div", { class: "actions" }, el("button", { type: "button", class: "patch-button", onclick: () => this.confirmSew(piece.id) }, "Sew it in")),
+      el("div", { class: "actions" }, el("button", { type: "button", class: "patch-button", onclick: () => this.confirmSew(piece.id) }, "Approve it")),
       el("form", { class: "ask", onsubmit: (event) => {
         event.preventDefault();
         const result = this.bench.sendBack(piece.id, ask.value);
         this.report(result);
-        if (result.ok) this.say("There is a new link for this piece below. The old one no longer works.");
-      } }, el("label", {}, "Or ask for a change ", ask), el("button", { type: "submit", class: "plain" }, "Make a new link")),
+        if (result.ok) this.say("Send them the new message below. The old link no longer works.");
+      } }, el("label", {}, "Something to fix? Tell them what ", ask), el("button", { type: "submit", class: "plain" }, "Ask for a change")),
     ];
   }
 
@@ -270,25 +303,34 @@ class Page {
   drawWords(job) {
     const section = $("#words");
     section.hidden = job.kind !== "translate" || Boolean(this.opened) || (job.opened && !job.words.length);
-    if (section.hidden) return;
+    const words = JSON.stringify([job.id, job.opened, job.words]);
+    if (section.hidden || words === this.wordsShown) return;
+    this.wordsShown = words;
     const body = job.opened
       ? el("dl", {}, job.words.map((entry) => el("div", {}, el("dt", {}, entry.term), el("dd", {}, entry.use))))
       : this.wordEditor(job);
-    section.replaceChildren(el("h2", { id: "words-title" }, "Words everyone uses"), el("p", {}, `So that ${plural(job.pieces.length, "person", "people")} can sound like one. Each volunteer sees the words that are in their piece.`), body);
+    section.replaceChildren(el("h2", { id: "words-title" }, "Words to keep the same"), el("p", {}, job.opened ? "Each volunteer sees the ones in their piece." : "If a word should always be written one way, put it here and every volunteer will see it."), body);
   }
 
   wordEditor(job) {
-    const area = el("textarea", { rows: Math.max(3, job.words.length + 1), value: job.words.map((entry) => `${entry.term} = ${entry.use}`).join("\n"), placeholder: "supper = cena" });
-    return el("form", { onsubmit: (event) => {
-      event.preventDefault();
-      const words = area.value.split("\n").filter((line) => line.trim()).map((line) => {
-        const [term, ...use] = line.split("=");
-        return { term, use: use.join("=") };
-      });
-      const result = this.bench.setWords(words);
-      this.report(result);
-      if (result.ok) this.say("The word list is saved.");
-    } }, el("label", {}, "One on each line: the original word, an equals sign, then the word to use ", area), el("button", { type: "submit", class: "plain" }, "Save the word list"));
+    const list = el("div", { class: "word-rows" });
+    const save = () => {
+      const words = [...list.children].map((row) => [...row.querySelectorAll("input")].map((input) => input.value.trim()))
+        .filter(([term, use]) => term || use).map(([term, use]) => ({ term, use }));
+      if (words.some((entry) => !entry.term || !entry.use)) return;
+      // The boxes already show these words, so they stay as they are and keep the cursor.
+      this.wordsShown = JSON.stringify([job.id, job.opened, words]);
+      this.report(this.bench.setWords(words));
+    };
+    // There is always an empty row below the one being filled, for the next word.
+    const grow = (event) => {
+      if (event.currentTarget === list.lastElementChild) list.append(row());
+    };
+    const row = (entry = { term: "", use: "" }) => el("div", { class: "word-row", onchange: save, oninput: grow },
+      el("input", { value: entry.term, maxLength: 80, "aria-label": "Word in the document", placeholder: "In the document" }),
+      el("input", { value: entry.use, maxLength: 80, "aria-label": `What to write in ${job.language}`, placeholder: `In ${job.language}` }));
+    list.append(...job.words.map(row), row());
+    return list;
   }
 
   // The volunteer's side
@@ -297,8 +339,8 @@ class Page {
     const { task } = this.bench;
     const { job, piece, blocks, words } = task;
     const how = job.kind === "translate"
-      ? `Write each part in ${job.language}. Your work is saved in this browser as you go.`
-      : "Phone each entry, ask if the details are still right and mark what you hear. Your work is saved in this browser as you go.";
+      ? `Write each part in ${job.language}. Your work is saved as you go.`
+      : "Phone each place, ask if the details are still right and mark what they say. Your work is saved as you go.";
     const name = el("input", { value: task.by, maxLength: 80, autocomplete: "name", oninput: (event) => this.bench.signTask(event.target.value) });
     this.taskRows = new Map();
     $("#volunteer").replaceChildren(
@@ -310,17 +352,17 @@ class Page {
       el("section", { class: "sheet" },
         piece.asks?.length ? el("p", { class: "note" }, `Still to do: ${piece.asks[0]}`) : null,
         piece.note ? el("p", { class: "from-org" }, piece.note) : null,
-        words.length ? el("div", { class: "words" }, el("h2", {}, "Words everyone uses"), el("dl", {}, words.map((entry) => el("div", {}, el("dt", {}, entry.term), el("dd", {}, entry.use))))) : null,
+        words.length ? el("div", { class: "words" }, el("h2", {}, "Words to keep the same"), el("dl", {}, words.map((entry) => el("div", {}, el("dt", {}, entry.term), el("dd", {}, entry.use))))) : null,
         el("ul", { class: "rows" }, blocks.map((block) => this.taskRow(job, block))),
         el("form", { class: "finish", onsubmit: (event) => {
           event.preventDefault();
           this.finishTask();
         } },
         el("label", {}, "Your name, if you’d like to be thanked ", name),
-        el("button", { type: "submit", class: "patch-button" }, "Finish this piece"),
+        el("button", { type: "submit", class: "patch-button" }, "I’m finished"),
         el("p", { class: "error", id: "task-error", role: "alert", hidden: true })),
         el("div", { id: "task-done", tabIndex: -1 })),
-      ...(job.sample ? [el("button", { type: "button", class: "plain", onclick: () => this.leaveTask() }, "Go to the organization’s side")] : []),
+      ...(job.sample ? [el("button", { type: "button", class: "plain", onclick: () => this.leaveTask() }, "Back to the organization’s page")] : []),
     );
     this.drawTaskNotes(false);
   }
@@ -369,11 +411,16 @@ class Page {
       return;
     }
     const link = await this.bench.finishLink();
-    const field = el("input", { readOnly: true, value: link, "aria-label": "Link with your finished work", onfocus: (event) => event.target.select() });
+    const to = task.job.replyTo;
+    const message = `Here is “${task.piece.title}”, finished${task.by.trim() ? ` by ${task.by.trim()}` : ""}. Open this on the computer where you started the job:\n\n${link}`;
+    const byEmail = to.includes("@");
     $("#task-done").replaceChildren(
-      el("h2", {}, "Thank you. One last step."),
-      el("p", {}, `Your finished work is inside this link. ${task.job.replyTo ? `Send it to ${task.job.replyTo}.` : "Send it to the person who gave you this piece."}`),
-      el("div", { class: "actions" }, field, this.copyButton(() => link, "Copy the link"), task.job.sample ? el("a", { class: "plain", href: link }, "Bring it to the organization’s side") : null));
+      el("h2", {}, "Thank you! Now send it back."),
+      el("p", {}, byEmail ? `Email it to ${to}, or copy the message and send it another way.` : `Copy this message and send it to ${to || "the person who asked you"}.`),
+      el("div", { class: "actions" },
+        ...(byEmail ? [el("a", { class: "patch-button", href: mailto(to, `Finished: ${task.piece.title}`, message) }, "Email it back")] : []),
+        this.copyButton(() => message, "Copy the message", byEmail ? "plain" : "patch-button"),
+        ...(task.job.sample ? [el("a", { class: "plain", href: link, id: "bring-back" }, "See it arrive")] : [])));
     $("#task-done").focus();
   }
 
@@ -400,7 +447,7 @@ class Page {
       const kind = KINDS[elements.kind.value];
       const translate = elements.kind.value === "translate";
       form.querySelector("[data-for=translate]").hidden = !translate;
-      $("#text-label").firstChild.data = translate ? "The document’s text " : "The list, one entry on each line ";
+      $("#text-label").firstChild.data = translate ? "Paste the text here " : "Paste the list here, one place on each line ";
       $("#rate-unit").textContent = kind.unit;
       elements.rate.value = kind.rate;
       elements.rate.min = kind.minRate;
@@ -427,7 +474,7 @@ class Page {
       form.reset();
       showKind();
       $("#new-job").close();
-      this.say("Your job is cut. Ask the Bee to group the pieces better and suggest a word list, or change them by hand.");
+      this.say("Your job is split up. Look through the pieces, then share them.");
     });
   }
 
@@ -453,14 +500,14 @@ class Page {
   askOpen() {
     const { job } = this.bench;
     return this.ask({
-      title: `Hand out ${plural(job.pieces.length, "piece")}?`,
-      sentence: "This makes a link for each piece. Nothing is sent until you share a link, but the cut and the word list are fixed from here.",
+      title: `Share ${plural(job.pieces.length, "piece")}?`,
+      sentence: "You’ll get a message to send for each piece. Nothing goes out until you send one. After this you can’t change how the job is split.",
       details: {
         Job: job.title,
         Pieces: job.pieces.map((piece) => `${piece.title} (${piece.minutes} min)`).join(", "),
-        ...(job.heldBack.length && { "Held back for you": plural(job.heldBack.length, "part") }),
+        ...(job.heldBack.length && { "Kept for you to do": plural(job.heldBack.length, "part") }),
       },
-      confirm: "Hand them out",
+      confirm: "Yes, share them",
       decline: "Keep changing them",
     });
   }
@@ -469,10 +516,10 @@ class Page {
     const { piece, notes } = check;
     const open = notes.length + piece.notes.length;
     return this.ask({
-      title: `Sew in “${piece.title}”?`,
-      sentence: "You are saying you have read it. It becomes part of the finished work.",
-      details: { "Done by": piece.by || "Someone who left no name", "Notes still showing": open ? [...notes, ...piece.notes].map((note) => note.message).join(" ") : "None" },
-      confirm: "Sew it in",
+      title: `Approve “${piece.title}”?`,
+      sentence: "This says you have read it and it’s right.",
+      details: { "Done by": piece.by || "Someone who left no name", "Still to check": open ? [...notes, ...piece.notes].map((note) => note.message).join(" ") : "None" },
+      confirm: "Yes, approve it",
       decline: "Not yet",
     });
   }
@@ -492,7 +539,7 @@ class Page {
     if (!(await this.askSew(check))) return;
     const result = this.bench.sew(pieceId);
     this.report(result);
-    if (result.ok) this.say(`“${check.piece.title}” is sewn in.`);
+    if (result.ok) this.say(`“${check.piece.title}” is approved.`);
   }
 
   showJoined() {
@@ -503,12 +550,27 @@ class Page {
       return;
     }
     const thanks = result.people.length ? `Done by ${new Intl.ListFormat("en").format(result.people)}.` : "";
-    this.showText(job.title, `Every piece is sewn in. ${thanks}`, result.text, `${job.title}.txt`, "text/plain");
+    this.showText(job.title, `All done. ${thanks}`, result.text, `${job.title}.txt`, "text/plain");
   }
 
+  /** Every piece that still needs someone, each with its own message to send. */
   async showBoard() {
-    const board = await this.bench.board();
-    this.showText("Put the open pieces on your website", "Save this file as open-pieces.json beside your page. Visitors can pick a piece there, and with the board kit, assistants on other sites can find one for them too.", JSON.stringify(board, null, 2), "open-pieces.json", "application/json");
+    const { job } = this.bench;
+    const file = new Blob([JSON.stringify(await this.bench.board(), null, 2)], { type: "application/json" });
+    const dialog = el("dialog", { "aria-labelledby": "share-title", onclose: () => dialog.remove() },
+      el("h2", { id: "share-title" }, "Share the other pieces"),
+      el("p", {}, "Send each one to a different person."),
+      el("ul", { class: "share" }, job.pieces.filter((piece) => piece.state === "open").map((piece) => el("li", {},
+        el("p", {}, el("b", {}, piece.title), ` ${plural(piece.minutes, "minute")}`),
+        this.sendButtons(job, piece)))),
+      el("details", {}, el("summary", {}, "Show them on our website instead"),
+        el("p", {}, "Give this file to whoever looks after your website. Visitors can then pick a piece there."),
+        el("div", { class: "actions" },
+          el("a", { class: "plain", href: URL.createObjectURL(file), download: "open-pieces.json" }, "Save the file"),
+          el("a", { class: "plain", href: "kit/README.md" }, "Instructions for them"))),
+      el("button", { type: "button", class: "plain", onclick: () => dialog.close() }, "Close"));
+    document.body.append(dialog);
+    dialog.showModal();
   }
 
   showText(title, sentence, text, name, type) {
@@ -524,17 +586,20 @@ class Page {
     dialog.showModal();
   }
 
-  copyButton(read, label) {
-    const button = el("button", { type: "button", class: "patch-button", onclick: async () => {
+  copyButton(read, label, look = "patch-button") {
+    const button = el("button", { type: "button", class: look, onclick: async () => {
       try {
         await navigator.clipboard.writeText(read());
-        button.textContent = "Copied";
+        button.textContent = "Copied. Now paste it to them";
+        setTimeout(() => {
+          button.textContent = label;
+        }, 3500);
       } catch {
-        button.textContent = "Select the text and copy it";
+        // Some browsers refuse to copy. Show the message, so it can be copied by hand.
+        const text = el("textarea", { readOnly: true, value: read(), rows: 4, "aria-label": "Message to copy" });
+        button.replaceWith(text);
+        text.select();
       }
-      setTimeout(() => {
-        button.textContent = label;
-      }, 2500);
     } }, label);
     return button;
   }

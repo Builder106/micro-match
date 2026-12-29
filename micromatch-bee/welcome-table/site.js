@@ -2,7 +2,7 @@ import { startAssistant } from "./js/assistant.js";
 
 await startAssistant({
   base: new URL("./", import.meta.url).href,
-  greeting: "I can find a small piece of work that fits your time and the languages you write, and tell you about supper.",
-  needsKeyText: "To ask a question here, add a key from an AI provider under AI model settings. The notes and tabs work without one.",
-  readyText: "Ask about supper or the open pieces.",
+  greeting: "Hi! Tell me how much time you have and I’ll find you something to do. You can ask about supper too.",
+  needsKeyText: () => "Get help finding something to do, or ask about supper. The answers need an AI account, and a free one is enough.",
+  ideas: () => ["I have ten minutes. What can I do?", "What time is supper?"],
 });

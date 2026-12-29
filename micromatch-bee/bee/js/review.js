@@ -15,7 +15,7 @@ const QUESTIONS = {
  */
 export async function review(items, { page, origin, fallback }) {
   const isOurs = (item) => item.origin === origin && Object.hasOwn(QUESTIONS, item.action);
-  if (items.length > 1 && items.some(isOurs)) throw new Error("Nothing ran. Handing out pieces or sewing one in has to be asked on its own.");
+  if (items.length > 1 && items.some(isOurs)) throw new Error("Nothing ran. Handing out pieces or approving one has to be asked on its own.");
   // A partner's tool can share a name with one of ours. It gets the runtime's question,
   // which names the partner.
   if (!isOurs(items[0])) return fallback(items);

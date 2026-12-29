@@ -4,12 +4,24 @@ import { App } from "./js/app.js";
 import { startAssistant } from "./js/assistant.js";
 import { review } from "./js/review.js";
 
-const GREETING = "I can cut a job into pieces, suggest a shared word list, and read what volunteers send back for things that don’t match. I can also ask the Welcome Table what is waiting there. You decide what goes out and what gets sewn in.";
+/** Good questions for what the page shows right now. */
+function ideas() {
+  const { task, job } = App.page.bench;
+  if (task) return ["Check what I’ve written", "What should I do if I’m not sure?"];
+  const back = job.pieces.find((piece) => piece.state === "back");
+  return [
+    ...(back ? [`Check “${back.title}” for me`] : []),
+    ...(job.opened ? ["What still needs doing?"] : ["Group the pieces better", "Suggest words to keep the same"]),
+    "Does the Welcome Table need volunteers?",
+  ];
+}
 
 await startAssistant({
   base: new URL("./", import.meta.url).href,
-  greeting: GREETING,
-  needsKeyText: "To talk to the Bee, add a key from an AI provider under AI model settings. Everything on the table works without one.",
-  readyText: "The Bee can see this table and is ready.",
+  greeting: "Hi! I can split up a job, or check what volunteers send back. What do you need?",
+  needsKeyText: () => (App.page.bench.task
+    ? "You don’t need this to finish. If you’d like the Bee to check your work first, connect an AI account. A free one is enough."
+    : "The Bee can read what volunteers send back and point out what doesn’t match. It needs an AI account to do that, and a free one is enough."),
+  ideas,
   review: (items, fallback) => review(items, { page: App.page, origin: location.origin, fallback }),
 });

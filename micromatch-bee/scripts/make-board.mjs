@@ -17,3 +17,4 @@ for (const name of ["open-pieces.js", "open-pieces-action.js"]) {
   await copyFile(new URL(`../bee/kit/${name}`, import.meta.url), new URL(`js/${name}`, site));
 }
 await copyFile(new URL("../bee/js/assistant.js", import.meta.url), new URL("js/assistant.js", site));
+await copyFile(new URL("../bee/assistant.css", import.meta.url), new URL("assistant.css", site));
