@@ -1,10 +1,16 @@
-// Starts the browser runtime in the page's assistant section and keeps the panel plain: one way
-// to connect, a chat, and a few things to ask.
+// Starts the browser runtime in the page's assistant section and keeps the panel plain: a chat
+// and a few things to ask. The site pays for the answers (api/v1/chat/completions.mjs).
 
 const $ = (selector) => document.querySelector(selector);
 
 function focusChat() {
   if (!document.activeElement || document.activeElement === document.body) $("#ns-input")?.focus();
+}
+
+/** The site's own refusals are already plain. Any other error is written for a developer. */
+function plainError(text) {
+  const own = text.replace(/^⚠️\s*/u, "");
+  return own.startsWith("The Bee ") ? own : "The Bee can’t answer right now. Everything else on the page still works. Try again in a minute.";
 }
 
 /** The runtime names its agents and tools while it works. Visitors see one plain line instead. */
@@ -13,6 +19,9 @@ function plainProgress(messages) {
     if ("workings" in document.body.dataset) return;
     const line = messages.querySelector(".ns-turn-status-text");
     if (line && line.textContent !== "Working on it…") line.textContent = "Working on it…";
+    for (const message of messages.querySelectorAll(".ns-msg.bot")) {
+      if (message.textContent.startsWith("⚠️")) message.textContent = plainError(message.textContent);
+    }
   }).observe(messages, { childList: true, subtree: true, characterData: true });
 }
 
@@ -38,31 +47,6 @@ function wireIdeas(ideas) {
   document.addEventListener("page-drawn", draw);
 }
 
-function wireConnect(needsKey) {
-  const free = $("#ns-connect-openrouter");
-  const own = $("#own-key");
-  own.open = false;
-  own.firstElementChild.textContent = needsKey ? "I have my own AI key" : "Change the AI account";
-  $("#connect").hidden = !needsKey || !free;
-  if (needsKey && !free) own.open = true;
-  $("#connect-free").addEventListener("click", () => free?.click());
-  if (needsKey && free) pointToConnect();
-}
-
-/** Without an account a question can't be answered, so sending one leads to the button that helps. */
-function pointToConnect() {
-  const stop = (event) => {
-    if ($("#ns-key").value) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    $("#connect-free").focus();
-  };
-  $("#ns-send").addEventListener("click", stop, true);
-  $("#ns-input").addEventListener("keydown", (event) => {
-    if (event.key === "Enter") stop(event);
-  }, true);
-}
-
 function wireWorkings() {
   const toggle = $("#show-workings");
   toggle?.addEventListener("change", () => document.body.toggleAttribute("data-workings", toggle.checked));
@@ -72,10 +56,13 @@ function wireWorkings() {
  * Boot the assistant. `base` is the site's folder. `review` may answer for the site's own
  * actions that can't be undone; without it the runtime asks its own question.
  */
-export async function startAssistant({ base, greeting, needsKeyText, ideas = () => [], review }) {
+export async function startAssistant({ base, greeting, ideas = () => [], review }) {
   const status = $("#assistant-status");
   try {
     const { boot } = await import("../runtime/index.js");
+    const { saveTabByokSetup } = await import("../runtime/byok.js");
+    // An earlier version let visitors save a key. Start without it, or the runtime looks for its provider.
+    saveTabByokSetup({ key: "", router: "", model: "" });
     const { engine } = await boot("#agent-app", { originUrl: base, sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", base).href });
     const askInRuntime = engine.onActionConfirm;
     engine.onActionConfirm = async (items) => {
@@ -83,18 +70,7 @@ export async function startAssistant({ base, greeting, needsKeyText, ideas = () 
       focusChat();
       return yes;
     };
-    const needsKey = !engine.mockLLM && !engine.publisherFundedLLM && (!engine.byokKey || engine.byokKey === "demo");
-    if (needsKey) {
-      const say = () => {
-        status.textContent = needsKeyText();
-      };
-      say();
-      document.addEventListener("page-drawn", say);
-    }
-    status.hidden = !needsKey;
-    $("#agent-app").toggleAttribute("data-waiting", needsKey);
-    $("#ns-input").placeholder = needsKey ? "Connect first, then ask here" : "Ask something";
-    wireConnect(needsKey);
+    status.hidden = true;
     wireWorkings();
     const messages = $("#ns-msgs");
     // The chat scrolls, so the keyboard has to be able to reach it.
@@ -102,7 +78,6 @@ export async function startAssistant({ base, greeting, needsKeyText, ideas = () 
     messages.setAttribute("role", "log");
     messages.setAttribute("aria-label", "Conversation");
     plainProgress(messages);
-    if (needsKey) return;
     messages.querySelector(".ns-msg.bot").textContent = greeting;
     wireIdeas(ideas);
   } catch (error) {

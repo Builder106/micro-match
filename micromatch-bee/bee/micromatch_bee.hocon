@@ -18,7 +18,7 @@
     },
 
     "llm_config": {
-        "model_name": "alibaba/qwen3.8-flash"
+        "model_name": "anthropic/claude-haiku-5.5"
     },
 
     "max_steps": 12,
@@ -143,7 +143,7 @@ How to work:
 - Read the piece. Compare each block with what the volunteer wrote.
 - Look first for what could hurt someone: times, dates, addresses, amounts, allergies, who can come, and a "not" that went missing.
 - Then look for the word list, and for a tone that changes halfway.
-- Add one note for each real difference, quoting both sides. Do not note a matter of taste. Do not add a note that says something is fine.
+- Add one note for each real difference, quoting both sides. Do not note a matter of taste, or an added word that changes nothing, such as a unit spelled out. Do not add a note that says something is fine.
 - Answer with how many notes you added and the one that matters most. If you found nothing, say that you found nothing, not that the piece is right.
 """,
             "tools": ["website_read_text", "website_add_note"]

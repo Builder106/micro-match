@@ -58,18 +58,14 @@
   <aside id="assistant" class="assistant" aria-labelledby="assistant-heading">
     <h2 id="assistant-heading">Ask the Bee</h2>
     <p id="assistant-status" role="status">Getting the Bee ready. If this message stays, it could not load. Everything else on the page still works.</p>
-    <div id="connect" class="connect" hidden>
-      <button type="button" class="patch-button" id="connect-free">Connect a free account</button>
-      <p class="fine">You sign in to OpenRouter and press approve. There is nothing to copy.</p>
-    </div>
     <div id="agent-app">
       <div data-ns-slot="header" class="workings"></div>
       <div data-ns-slot="chat"></div>
       <div id="ideas" class="ideas" hidden></div>
-      <details id="own-key" class="own-key"><summary>I have my own AI key</summary><div data-ns-slot="settings"></div></details>
+      <div data-ns-slot="settings" hidden></div>
       <div data-ns-slot="agents" class="workings"></div>
     </div>
-    <p class="fine">When you ask the Bee something, your message and this job’s text go to the AI company you connect. It can suggest and check. Only you can share or approve.</p>
+    <p class="fine">When you ask the Bee something, your message and this job’s text go to an AI, Claude, through a service called OpenRouter. We ask them not to keep a copy. The Bee can suggest and check. Only you can share or approve.</p>
   </aside>
 
   <dialog id="new-job" aria-labelledby="new-job-title">

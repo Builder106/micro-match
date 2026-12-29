@@ -15,4 +15,4 @@
 
 - It is a real public document, Ready.gov's power outage guide, because a wrong number in it matters. The page says which number was changed and that the volunteers are made up.
 - The kit's page uses the same cloth and white sheets, and plain cards for the list, so it is clear what a site adds and what it styles itself.
-- Words: the quilt is what you see, never what you have to read. Labels say share, came back and approve. No web addresses, agent names or model settings show unless someone asks for them.
+- Words: the quilt is what you see, never what you have to read. Labels say share, came back and approve. No web addresses or agent names show unless someone asks for them. The page never asks for an account or a key.

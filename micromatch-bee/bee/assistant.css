@@ -8,22 +8,9 @@
 #agent-app .ns-chat { background: var(--ns-bg); border: 0; }
 #agent-app .ns-w-choice { color: var(--ns-fg); }
 #agent-app .ns-msg { overflow-wrap: break-word; }
-
-/* Until an account is connected the chat is only its message box. */
-#agent-app[data-waiting] [data-ns-slot=chat] { flex: none; height: auto; }
-#agent-app[data-waiting] .ns-chat { min-height: 0; height: auto; }
-#agent-app[data-waiting] :is(#ns-msgs, #ns-newchat, .ns-chat > details) { display: none; }
 #agent-app .ns-inputbar { padding-inline: 0; }
 
-.connect { display: grid; gap: .6rem; justify-items: start; }
-#own-key { border: 0; padding: 0; margin: 0; background: none; }
-#own-key .ns-key-help { padding: 0; border: 0; background: none; }
-#own-key .ns-settings-body { padding: 0; }
-#own-key .ns-key-help p, #own-key label, #own-key button { font-size: .95rem; }
-.own-key > summary, .switch { cursor: pointer; font-size: .95rem; }
-.own-key > summary { text-decoration: underline; text-underline-offset: .2em; width: fit-content; }
-.own-key[open] > summary { margin-bottom: .6rem; }
-.switch { display: flex; gap: .6rem; align-items: center; font-weight: 400; }
+.switch { cursor: pointer; font-size: .95rem; display: flex; gap: .6rem; align-items: center; font-weight: 400; }
 .switch input { width: auto; }
 
 /* Things to ask, for a first visit */
@@ -31,6 +18,4 @@
 .ideas button { font: inherit; font-size: .95rem; line-height: 1.3; text-align: left; color: var(--ns-fg, var(--ink)); background: #fff; border: 1.5px solid var(--soft); border-radius: 6px; padding: .45rem .7rem; cursor: pointer; }
 .ideas button:hover { background: var(--ink); color: #fff; }
 
-body:not([data-workings]) :is(.workings, .ns-chat > details:first-child, #ns-in-use, .ns-openrouter-key, .ns-otari-key, #ns-profile-hint) { display: none; }
-body:not([data-workings]) .ns-settings-body > :is(label:has(#ns-profile), .ns-hint) { display: none; }
-body:not([data-workings]) :is(.ns-key-help > :is(strong, a, strong + p, .ns-hint), .ns-or, #ns-connect-openrouter) { display: none; }
+body:not([data-workings]) :is(.workings, .ns-chat > details:first-child) { display: none; }

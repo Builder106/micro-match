@@ -19,9 +19,10 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://bee.micromatch.app/api/v1",
+    "publisher_funded": true,
     "mock": false,
-    "byok_router": "https://api.otari.ai/api/v1"
+    "byok_router": "https://openrouter.ai/api/v1"
   },
   "allowed_peers": [],
   "peer_policy": {
@@ -61,7 +62,7 @@
     "mode": "static",
     "self_contained_runtime": true,
     "browser_mock": false,
-    "direct_byok": true,
+    "direct_byok": false,
     "direct_mcp_requires_cors": true,
     "public_mcp_facade": false
   },

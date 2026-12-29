@@ -19,9 +19,6 @@ function ideas() {
 await startAssistant({
   base: new URL("./", import.meta.url).href,
   greeting: "Hi! I can split up a job, or check what volunteers send back. What do you need?",
-  needsKeyText: () => (App.page.bench.task
-    ? "You don’t need this to finish. If you’d like the Bee to check your work first, connect an AI account. A free one is enough."
-    : "The Bee can read what volunteers send back and point out what doesn’t match. It needs an AI account to do that, and a free one is enough."),
   ideas,
   review: (items, fallback) => review(items, { page: App.page, origin: location.origin, fallback }),
 });

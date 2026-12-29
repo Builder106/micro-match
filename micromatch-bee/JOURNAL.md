@@ -43,3 +43,13 @@ the example is now Ready.gov's power outage guide with its official spanish. i c
 the invented phone list went as well. a real list would've meant asking strangers to ring real numbers for a demo, so there just isn't one.
 
 the kit had a link to instructions that didn't exist, oops. it has its own page now with the steps and a working list.
+
+## 2026-12-29: no keys, ever
+
+the live page opened with "connect a free account" and that killed it. nobody running a food pantry is signing up for an ai service to check a leaflet.
+
+so the site pays now. there's one little function that holds the openrouter key and forwards the calls, and the agents still run in the browser. first time the bee has talked to a real model too, and it found the 72 by itself :)
+
+went with claude haiku 5.5. groq's free plan is 100 calls a day and one question can take 8. openrouter already moves between hosts for this model, so a second provider would only have added another bill to watch.
+
+the budget is small on purpose. there's a limit per visitor, and the key has its own cap.
