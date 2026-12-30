@@ -67,3 +67,15 @@ switched to glm 5.3's free version on openrouter. of the free ones that can use 
 it thinks a lot by default, 40 seconds for one check. low effort gets that to about 6 and it still finds the 72.
 
 the free calls are 1,000 a day for the whole account, and they were already gone when i tried. no paid backup though. when they run out the bee just says so and the rest of the page carries on.
+
+## 2026-12-29: four free services
+
+glm's free version turned out to live on one host that everybody shares, and it said no to every single call i made tonight. the bee was basically mute :/
+
+so now there are four free services and it goes down the list until one answers. nvidia direct, the same model on openrouter, gemini, then requesty. nemotron 3 ultra is quick too, about 7 seconds for a full check, and it found the 72.
+
+the trade is privacy. free means they may keep the text and learn from it, so the page says that now and asks people to leave out private stuff. the old line promising nobody keeps a copy is gone.
+
+nvidia's free plan is trial only. fine for the hackathon, not fine if this ever becomes a real product.
+
+gemini refuses a conversation another model started unless every tool call carries a signature. there's an official placeholder for that, so the function adds it.

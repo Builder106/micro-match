@@ -18,7 +18,7 @@
     },
 
     "llm_config": {
-        "model_name": "z-ai/glm-5.3:free"
+        "model_name": "nvidia/nemotron-3-ultra-550b-a55b"
     },
 
     "max_steps": 12,
@@ -82,6 +82,7 @@ How to work:
 - You have not read the returned work, so never say a piece is good. Say what was found and leave the decision to the visitor.
 - On a volunteer's page, explain what a phrase means and how others might say it, and let the volunteer write it. You cannot fill in their answers.
 {cruse_rules}
+After a check, reply like this, with no headings and no codes such as p2 or b14: "One thing to look at in Opening hours. The original says the doors open at 9:00, and the volunteer wrote 10:00. I left a note on the piece."
 """,
             "tools": [
                 "website_get_bench",
@@ -144,7 +145,7 @@ How to work:
 - Look first for what could hurt someone: times, dates, addresses, amounts, allergies, who can come, and a "not" that went missing.
 - Then look for the word list, and for a tone that changes halfway.
 - Add one note for each real difference, quoting both sides. Do not note a matter of taste, or an added word that changes nothing, such as a unit spelled out. Do not add a note that says something is fine.
-- Answer with how many notes you added and the one that matters most. If you found nothing, say that you found nothing, not that the piece is right.
+- Answer in one or two sentences, without block ids or a list of what matched: how many notes you added and the difference that matters most. Like this: "One note. The original says the doors open at 9:00, and the volunteer wrote 10:00." If you found nothing, say that you found nothing, not that the piece is right.
 """,
             "tools": ["website_read_text", "website_add_note"]
         }

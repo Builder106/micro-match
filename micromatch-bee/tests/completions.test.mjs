@@ -11,10 +11,10 @@ let visitor = 0;
 async function ask({ body = BEE, origin = HOME, address = `10.0.0.${++visitor}`, provider = () => new Response("data: [DONE]\n\n", { headers: { "content-type": "text/event-stream" } }) } = {}) {
   const sent = [];
   const real = globalThis.fetch;
-  process.env.OPENROUTER_API_KEY = "test-key";
+  for (const key of ["NVIDIA_NIM_API_KEY", "OPENROUTER_API_KEY", "GEMINI_API_KEY", "REQUESTY_API_KEY"]) process.env[key] = `test-${key}`;
   globalThis.fetch = async (url, options) => {
-    sent.push({ url, headers: options.headers, body: JSON.parse(options.body) });
-    return provider();
+    sent.push({ url, headers: options.headers, body: JSON.parse(options.body ?? "null") });
+    return provider(new URL(url).hostname, url);
   };
   try {
     const reply = await POST(new Request(`${HOME}/api/v1/chat/completions`, {
@@ -32,11 +32,11 @@ test("a question goes out with the site's key, model and limits, whatever the pa
   const { reply, text, sent } = await ask();
   assert.equal(reply.status, 200);
   assert.equal(text, "data: [DONE]\n\n");
-  assert.equal(sent[0].headers.Authorization, "Bearer test-key");
-  assert.deepEqual(Object.keys(sent[0].body).sort(), ["max_tokens", "messages", "model", "provider", "reasoning", "stream"]);
-  assert.equal(sent[0].body.model, "z-ai/glm-5.3:free");
+  assert.equal(sent[0].headers.Authorization, "Bearer test-NVIDIA_NIM_API_KEY");
+  assert.deepEqual(Object.keys(sent[0].body).sort(), ["max_tokens", "messages", "model", "stream"]);
+  assert.equal(sent[0].body.model, "nvidia/nemotron-3-ultra-550b-a55b");
   assert.equal(sent[0].body.max_tokens, 4000);
-  assert.deepEqual(sent[0].body.provider, { zdr: true });
+  assert.equal(sent.length, 1);
 });
 
 test("other sites, other uses and oversized requests never reach the provider", async () => {
@@ -72,10 +72,34 @@ test("a provider's error reaches the visitor as one plain sentence", async () =>
     assert.match(text, /^The Bee /);
     assert.doesNotMatch(text, /key|sk-/);
   }
-  const spent = await ask({ provider: () => Response.json({ error: { message: "Rate limit exceeded: free-models-per-day-high-balance." } }, { status: 429 }) });
-  assert.match(spent.text, /free answers for today/);
   const { reply } = await ask({ provider: () => { throw new TypeError("fetch failed"); } });
-  assert.equal(reply.status, 502);
+  assert.equal(reply.status, 503);
+});
+
+const NEMOTRON = "nvidia/nemotron-3-ultra-550b-a55b";
+const priced = (price) => (host, url) =>
+  url.endsWith("/models") ? Response.json({ data: [{ id: NEMOTRON, input_price: price, output_price: price }] })
+    : host === "router.requesty.ai" ? new Response("data: [DONE]\n\n") : Response.json({}, { status: 429 });
+
+test("when a service refuses, the next free one is asked, with its own key", async () => {
+  const messages = [...BEE.messages, { role: "assistant", content: "", tool_calls: [{ id: "a1", type: "function", function: { name: "get_bench", arguments: "{}" } }] }];
+  const { reply, sent } = await ask({ body: { ...BEE, messages }, provider: priced(0) });
+  assert.equal(reply.status, 200);
+  assert.deepEqual(sent.filter(({ body }) => body).map(({ body, headers }) => [body.model, headers.Authorization]), [
+    [NEMOTRON, "Bearer test-NVIDIA_NIM_API_KEY"],
+    [`${NEMOTRON}:free`, "Bearer test-OPENROUTER_API_KEY"],
+    ["gemini-3.5-flash-lite", "Bearer test-GEMINI_API_KEY"],
+    [NEMOTRON, "Bearer test-REQUESTY_API_KEY"],
+  ]);
+  assert.deepEqual(sent[1].body.provider.max_price, { prompt: 0, completion: 0 });
+  assert.ok(sent[2].body.messages.at(-1).tool_calls[0].extra_content.google.thought_signature);
+  assert.equal(sent[0].body.messages.at(-1).tool_calls[0].extra_content, undefined);
+});
+
+test("a model that stops being free is never asked", async () => {
+  const { reply, sent } = await ask({ provider: priced(0.000001) });
+  assert.equal(reply.status, 503);
+  assert.ok(!sent.some(({ url }) => url === "https://router.requesty.ai/v1/chat/completions"));
 });
 
 test("the browser may ask from the Bee's own addresses", () => {

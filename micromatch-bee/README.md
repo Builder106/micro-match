@@ -34,11 +34,13 @@ The model's suggestions go through the same checks as a person's. A cut that los
 
 ## Where the answers come from
 
-The agents run in the visitor's browser. Each time one needs the model, it calls `bee/api/v1/chat/completions.mjs`, a small function on the Bee's own address. The function adds the site's OpenRouter key, sends the call to GLM 5.3, which is free there, and passes the answer back. An account gets a limited number of free calls a day, and there is no paid model behind it. The key never reaches the browser.
+The agents run in the visitor's browser. Each time one needs the model, it calls `bee/api/v1/chat/completions.mjs`, a small function on the Bee's own address. The function adds one of the site's own keys, sends the call to a free AI model and passes the answer back. The keys never reach the browser.
 
-The function stores and logs none of the text, and it tells OpenRouter to use only companies that keep none of it. It answers only the Bee's own page and agents. Each visitor can make 100 calls in ten minutes, enough for at least a dozen questions, and nothing it does costs money. If the day's free calls run out, the Bee says so and the rest of the page keeps working.
+It asks NVIDIA first, for a model called Nemotron 3 Ultra. If NVIDIA is busy, it tries the same model through OpenRouter, then Google's Gemini 3.5 Flash-Lite, then Requesty. There is no paid model in the list, and each service has its own daily allowance. If they are all busy, the Bee says so and the rest of the page keeps working.
 
-To host your own copy, deploy `bee/` to Vercel and set `OPENROUTER_API_KEY`. Then put your address in `HOME` in that function and in `llm_router.base_url` in `bee/agent-manifest.json`.
+The function stores and logs none of the text. The free services may keep it and use it to improve their products, so the page asks people to leave out anything private. NVIDIA's free plan is for trials, so a copy meant for everyday use needs a different model. The function answers only the Bee's own page and agents, and each visitor can make 100 calls in ten minutes.
+
+To host your own copy, deploy `bee/` to Vercel and set any of `NVIDIA_NIM_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY` and `REQUESTY_API_KEY`. The function skips a service with no key. Then put your address in `HOME` in that function and in `llm_router.base_url` in `bee/agent-manifest.json`.
 
 ## What other sites can ask
 
