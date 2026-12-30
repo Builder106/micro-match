@@ -70,6 +70,7 @@
   "api_ep_translation_batch": "Mehrere Aufgaben auf einmal übersetzt. Body:",
   "api_ep_verify": "Sendet oder aktualisiert deine Verifizierung. Body:",
   "api_ep_verify_approve": "Nimmt eine Organisation an und markiert ihre Aufgaben als verifiziert.",
+  "api_ep_verify_document": "Lädt das Registrierungsdokument herunter, das eine Organisation hochgeladen hat.",
   "api_ep_verify_me": "Liest oder zieht deine Verifizierung zurück.",
   "api_ep_verify_reject": "Lehnt mit Begründung ab. Body:",
   "api_ep_verify_upload": "Lädt ein Registrierungsdokument hoch (PDF, PNG oder JPEG).",

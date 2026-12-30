@@ -70,6 +70,7 @@
   "api_ep_translation_batch": "Plusieurs tâches traduites d’un coup. Corps :",
   "api_ep_verify": "Envoie ou met à jour votre vérification. Corps :",
   "api_ep_verify_approve": "Approuve une association et marque ses tâches comme vérifiées.",
+  "api_ep_verify_document": "Télécharge le document d’enregistrement envoyé par une association.",
   "api_ep_verify_me": "Lit ou retire votre vérification.",
   "api_ep_verify_reject": "Refuse avec un motif. Corps :",
   "api_ep_verify_upload": "Envoie un document d’enregistrement (PDF, PNG ou JPEG).",

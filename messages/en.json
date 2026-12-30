@@ -70,6 +70,7 @@
   "api_ep_translation_batch": "Several tasks translated at once. Body:",
   "api_ep_verify": "Send or update your verification. Body:",
   "api_ep_verify_approve": "Approve a nonprofit and mark its tasks verified.",
+  "api_ep_verify_document": "Download the registration document a nonprofit uploaded.",
   "api_ep_verify_me": "Read or withdraw your verification.",
   "api_ep_verify_reject": "Reject with a reason. Body:",
   "api_ep_verify_upload": "Upload a registration document (PDF, PNG or JPEG).",

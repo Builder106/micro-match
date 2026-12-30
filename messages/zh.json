@@ -70,6 +70,7 @@
   "api_ep_translation_batch": "一次翻译多项任务。请求体：",
   "api_ep_verify": "提交或更新你的认证。请求体：",
   "api_ep_verify_approve": "通过一个公益组织，并把它的任务标记为已认证。",
+  "api_ep_verify_document": "下载公益组织上传的注册文件。",
   "api_ep_verify_me": "查看或撤回你的认证。",
   "api_ep_verify_reject": "附上理由拒绝。请求体：",
   "api_ep_verify_upload": "上传注册文件（PDF、PNG 或 JPEG）。",

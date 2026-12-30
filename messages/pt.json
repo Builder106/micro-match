@@ -70,6 +70,7 @@
   "api_ep_translation_batch": "Várias tarefas traduzidas de uma vez. Corpo:",
   "api_ep_verify": "Envia ou atualiza sua verificação. Corpo:",
   "api_ep_verify_approve": "Aprova uma ONG e marca as tarefas dela como verificadas.",
+  "api_ep_verify_document": "Baixa o documento de registro que uma ONG enviou.",
   "api_ep_verify_me": "Lê ou retira sua verificação.",
   "api_ep_verify_reject": "Recusa com um motivo. Corpo:",
   "api_ep_verify_upload": "Envia um documento de registro (PDF, PNG ou JPEG).",

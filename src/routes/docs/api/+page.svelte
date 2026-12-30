@@ -25,23 +25,24 @@
       ['POST', '/api/tasks/{id}/claim', m.api_ep_claim, '{ proofUrl, notes }'],
       ['GET', '/api/claims', m.api_ep_claims, 'status, limit, offset'],
       ['GET', '/api/badges', m.api_ep_badges],
-      ['POST', '/api/profile/update', m.api_ep_profile],
+      ['POST', '/api/profile/update', m.api_ep_profile, '{ displayName, bio, orgName, avatarFileId }'],
       ['POST', '/api/profile/role', m.api_ep_role, '{ newRole: "volunteer" | "ngo" }'],
       ['POST', '/api/profile/avatar', m.api_ep_avatar, 'file']
     ] },
     { id: 'ngo', group: m.api_group_ngo, rows: [
       ['POST', '/api/tasks', m.api_ep_post, 'title, shortDescription, description, tags, estimatedMinutes, language, maxVolunteers, deadline'],
-      ['PATCH', '/api/tasks/{id}', m.api_ep_status],
+      ['PATCH', '/api/tasks/{id}', m.api_ep_status, '{ status: "active" | "completed" | "expired" }'],
       ['DELETE', '/api/tasks/{id}', m.api_ep_delete],
       ['POST', '/api/claims/{id}/approve', m.api_ep_approve],
       ['POST', '/api/claims/{id}/reject', m.api_ep_reject],
-      ['GET POST DELETE', '/api/badges/manage', m.api_ep_badges_manage, 'label, color, icon, criteria, taskId, description'],
+      ['GET POST DELETE', '/api/badges/manage', m.api_ep_badges_manage, 'label, color, icon, criteria, taskId, description (DELETE: ?id=)'],
       ['POST', '/api/verifications', m.api_ep_verify, '{ orgName, country, taxId, docFileId }'],
       ['GET DELETE', '/api/verifications/me', m.api_ep_verify_me],
       ['POST', '/api/verifications/upload', m.api_ep_verify_upload]
     ] },
     { id: 'admin', group: m.api_group_admin, rows: [
-      ['GET', '/api/verifications', m.api_ep_queue],
+      ['GET', '/api/verifications?status=pending', m.api_ep_queue],
+      ['GET', '/api/verifications/{userId}/document', m.api_ep_verify_document],
       ['POST', '/api/verifications/{userId}/approve', m.api_ep_verify_approve],
       ['POST', '/api/verifications/{userId}/reject', m.api_ep_verify_reject, '{ reason }']
     ] }
