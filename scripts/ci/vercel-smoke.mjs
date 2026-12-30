@@ -5,6 +5,10 @@
 // It also fails when the server imports a package whose ESM entry is a plain .js file in a
 // package without "type": "module". Node only loads those as ESM when its syntax detection
 // guesses right, and on Vercel it did not: gsap loaded as CommonJS and every page returned 500.
+//
+// And it fails when .vercelignore matches app source. Vercel drops those files before it builds,
+// so the pages exist here and return 404 once deployed.
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -14,10 +18,22 @@ const PAGES = [
   ['/en', 200],
   ['/en/tasks', 200],
   ['/en/impact', 200],
+  ['/en/docs', 200],
+  ['/en/docs/api', 200],
   ['/en/privacy', 200],
   ['/en/login', 200],
   ['/en/not-a-block', 404],
 ];
+
+const ignored = execFileSync(
+  'git',
+  ['ls-files', '-ci', '--exclude-from=.vercelignore', '--', 'src', ':!src/tests'],
+  { encoding: 'utf8' },
+).trim();
+if (ignored) {
+  console.error(`.vercelignore keeps these app files out of the deployment:\n${ignored}`);
+  process.exit(1);
+}
 
 const config = JSON.parse(await readFile(join(FUNC, '.vc-config.json'), 'utf8'));
 const expected = `nodejs${process.versions.node.split('.')[0]}.x`;

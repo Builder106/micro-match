@@ -1,15 +1,18 @@
+# A leading slash ties a rule to the repo root. Without it, `docs/` also drops src/routes/docs
+# and the deployed pages return 404.
+
 # Standalone marketing compositions
-ui-demo/
-trailer/
+/ui-demo/
+/trailer/
 
 # Python rendering tools (Blender mockups)
-tools/
+/tools/
 
 # Test suites and snapshots
 src/tests/
 
 # Internal documentation and specs
-docs/
+/docs/
 
 # README demo GIFs — not used by the web app
 static/demos/

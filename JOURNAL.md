@@ -3,6 +3,10 @@
 > random notes on decisions, pivots, bugs, and whatever else is worth remembering later.
 > newest stuff at the top.
 
+## 2026-12-29: found /docs and /docs/api missing from the live site #incident
+
+both pages worked everywhere except production. `.vercelignore` had a bare `docs/` line, which matches a folder called docs at any depth, so vercel was dropping `src/routes/docs` before every build and serving our own 404. rules are tied to the repo root now, and the vercel smoke check fails if the ignore file touches anything the app needs.
+
 ## 2026-12-29: moved the bee in here #decision
 
 MicroMatch Bee started as its own repo, mostly so the hackathon work was easy to tell apart from the app. now it's in `micromatch-bee/` with its ten commits replayed, so the dates still show what's new.
