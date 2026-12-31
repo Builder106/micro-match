@@ -61,18 +61,19 @@
     "vitest": "5.1.2"
   },
   "overrides": {
+    "@isaacs/nonrecursive-glob-match": ">=1.1.13",
     "source-map-js": "^1.2.2",
     "postcss-selector-parser": "^7.1.6",
     "brace-expansion": "^5.0.11",
     "undici": "^6.28.1",
-    "minimatch": ">=11.0.7",
-    "glob": ">=14.0.6",
+    "minimatch": ">=11.0.25",
+    "glob": ">=15.0.5",
     "@grpc/grpc-js": "^1.14.7",
     "cross-spawn": ">=7.1.0",
     "semver": ">=7.8.6",
     "tar": "~8.1.9",
     "websocket-driver": ">=0.8.3",
-    "ws": ">=8.23.0"
+    "ws": ">=8.23.4"
   },
   "imports": {
     "#engine": "./src/engine/index.js",
