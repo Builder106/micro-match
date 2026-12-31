@@ -3,6 +3,7 @@
   import Seo from '#lib/components/Seo.svelte';
   import Link from '#lib/components/Link.svelte';
   import TaskSwatch from '#lib/components/TaskSwatch.svelte';
+  import { isExampleTask } from '#lib/examples.js';
   import { go } from '#lib/go.js';
   import { TIME_CAPS, applyFilters, feedTags, filtersFromParams, hasFilters, paramsFromFilters, EMPTY_FILTERS, type Filters, type TimeCap } from '#lib/feed.js';
   import * as m from '#lib/paraglide/messages.js';
@@ -13,6 +14,7 @@
   let filters = $state<Filters>(filtersFromParams(new URLSearchParams(page.url.search)));
   const tags = $derived(feedTags(data.tasks).slice(0, 12));
   const shown = $derived(applyFilters(data.tasks, filters));
+  const examples = $derived(data.tasks.filter(isExampleTask).length);
   const role = $derived(page.data.userRole ?? 'anonymous');
 
   // Keep the URL in step with the filters, so a filtered feed can be shared or bookmarked.
@@ -35,6 +37,10 @@
     <p class="muted">
       {#if data.tasks.length === 0}
         {m.tasks_none_open()}
+      {:else if examples === data.tasks.length}
+        {m.tasks_open_count_examples({ count: examples })}
+      {:else if examples > 0}
+        {m.tasks_open_count_mixed({ count: data.tasks.length })}
       {:else}
         {m.tasks_open_count({ count: data.tasks.length })}
       {/if}

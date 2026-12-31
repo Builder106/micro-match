@@ -7,6 +7,7 @@
   import PatchPreview from '#lib/components/PatchPreview.svelte';
   import { deadlineLabel, minutesLabel } from '#lib/time.js';
   import { callApi } from '#lib/api.js';
+  import { isExampleTask } from '#lib/examples.js';
   import { taskLang } from '#lib/translation.js';
   import { go } from '#lib/go.js';
   import type { Locale } from '#lib/locale.js';
@@ -125,7 +126,7 @@
   <aside class="tag-card" aria-label={m.task_about_label()}>
     <dl>
       <div><dt>{m.task_takes()}</dt><dd class="num big">{minutesLabel(task.estimatedMinutes)}</dd></div>
-      <div><dt>{m.task_posted_by()}</dt><dd>{data.orgName ?? m.task_a_nonprofit()}{#if task.isVerified}<span class="verified">{m.task_verified_suffix()}</span>{/if}</dd></div>
+      <div><dt>{m.task_posted_by()}</dt><dd>{data.orgName ?? m.task_a_nonprofit()}{#if isExampleTask(data.task)}{m.task_example_suffix()}{:else if task.isVerified}<span class="verified">{m.task_verified_suffix()}</span>{/if}</dd></div>
       {#if deadline}<div><dt>{m.task_deadline()}</dt><dd class={{ late: deadline.tone === 'late' }}>{deadline.text}</dd></div>{/if}
       {#if task.maxVolunteers}<div><dt>{m.task_volunteers()}</dt><dd>{m.task_up_to({ count: task.maxVolunteers })}</dd></div>{/if}
       {#if task.language}<div><dt>{m.field_written_in()}</dt><dd>{task.language}</dd></div>{/if}

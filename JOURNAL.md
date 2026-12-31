@@ -3,6 +3,12 @@
 > random notes on decisions, pivots, bugs, and whatever else is worth remembering later.
 > newest stuff at the top.
 
+## 2026-12-31: stopped calling our own sample tasks verified #decision
+
+the eight tasks in the feed come from the MicroMatch Demo account, but the page said they were all from verified nonprofits. they say "example task" now, in every language.
+
+it goes by the demo account's id in `src/lib/examples.ts`. flipping `isVerified` off in the database would've hidden them from the feed completely, so that wasn't an option.
+
 ## 2026-12-29: found /docs and /docs/api missing from the live site #incident
 
 both pages worked everywhere except production. `.vercelignore` had a bare `docs/` line, which matches a folder called docs at any depth, so vercel was dropping `src/routes/docs` before every build and serving our own 404. rules are tied to the repo root now, and the vercel smoke check fails if the ignore file touches anything the app needs.

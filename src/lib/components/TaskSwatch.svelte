@@ -3,12 +3,13 @@
   // minutes it takes, and the brief. The whole swatch is one link to the task.
   import Link from './Link.svelte';
   import { fabricForTag, threadFor } from '#lib/quilt/fabrics.js';
+  import { isExampleTask } from '#lib/examples.js';
   import { minutesLabel } from '#lib/time.js';
   import { taskLang } from '#lib/translation.js';
   import * as m from '#lib/paraglide/messages.js';
 
   type Props = {
-    task: { id: string; title: string; shortDescription: string; tags: string[]; sourceTags?: string[]; estimatedMinutes?: number; isVerified?: boolean; language?: string; translation?: { status: string } };
+    task: { id: string; orgId?: string; title: string; shortDescription: string; tags: string[]; sourceTags?: string[]; estimatedMinutes?: number; isVerified?: boolean; language?: string; translation?: { status: string } };
     headingLevel?: 'h2' | 'h3';
   };
   let { task, headingLevel = 'h2' }: Props = $props();
@@ -20,7 +21,7 @@
 <article class="swatch-card">
   <div class="swatch-card__cloth" style:--cloth={cloth} style:color={ink}>
     <span class="swatch-card__min num">{minutesLabel(task.estimatedMinutes)}</span>
-    {#if task.isVerified}<span class="swatch-card__verified">{m.swatch_verified()}</span>{/if}
+    {#if isExampleTask(task)}<span class="swatch-card__verified">{m.swatch_example()}</span>{:else if task.isVerified}<span class="swatch-card__verified">{m.swatch_verified()}</span>{/if}
   </div>
   <div class="swatch-card__body" lang={taskLang(task.language, task.translation?.status === 'translated')}>
     <svelte:element this={headingLevel} class="swatch-card__title">
